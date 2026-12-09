@@ -6,8 +6,8 @@
     `order-edit-preview` : `changes` (champ, libellé, avant, après), `fees` et `cod` (avant, après), `needs_approval`
     (la modification attendra la validation de l'entreprise) ;
   - modification en attente : champ facultatif `pending_change` sur la course (`changes`, `fees`, `cod`,
-    `requested_at`), `null` quand rien n'attend ; le webhook `order.updated` (champ `pending_change`) part quand la
-    demande est posée. Acceptée, elle arrive comme une modification ; refusée, avec le champ `change_request` (1.x).
+    `requested_at`), `null` quand rien n'attend : la réponse du `PATCH` le porte aussitôt. Acceptée, la demande
+    arrive par `order.updated` comme une modification ; refusée, avec le champ `change_request` (comme avant).
   Exemples `order-edit-preview`, `order-change-pending`. Ajouts seulement : rien ne change pour la version 1.17.
 
 ## 1.17.0
