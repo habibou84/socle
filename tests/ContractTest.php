@@ -25,7 +25,7 @@ class ContractTest extends TestCase
 
     public function test_every_schema_is_valid_json(): void
     {
-        $this->assertCount(33, Contract::schemas());
+        $this->assertCount(34, Contract::schemas());
         foreach (Contract::schemas() as $name) {
             $this->assertIsArray(Contract::schema($name), $name);
         }
@@ -170,6 +170,27 @@ class ContractTest extends TestCase
 
         // Champs facultatifs : une course d'une version plus ancienne de Jibiat reste valable
         $this->assertArrayNotHasKey('is_shipping', Contract::example('order-pending')['data']['delivery']);
+    }
+
+    public function test_a_change_is_previewed_then_waits_for_the_company(): void
+    {
+        $preview = Contract::example('order-edit-preview')['data'];
+        $this->assertTrue($preview['needs_approval']);
+        $this->assertSame(['from' => 1500, 'to' => 2000], $preview['fees']);
+
+        $pending = Contract::example('order-change-pending')['data']['pending_change'];
+        $this->assertSame($preview['changes'], $pending['changes']);
+        $this->assertSame($preview['fees'], $pending['fees']);
+
+        $wrong = Contract::example('order-change-pending');
+        unset($wrong['data']['pending_change']['fees']);
+        $this->assertNotSame([], Contract::validate('order-response', $wrong));
+
+        // Champ facultatif : null quand rien n'attend, absent pour une version plus ancienne de Jibiat
+        $none = Contract::example('order-change-pending');
+        $none['data']['pending_change'] = null;
+        $this->assertSame([], Contract::validate('order-response', $none));
+        $this->assertArrayNotHasKey('pending_change', Contract::example('order-pending')['data']);
     }
 
     public function test_statuses_and_events_match_the_schemas(): void

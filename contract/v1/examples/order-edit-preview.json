@@ -1,0 +1,22 @@
+{
+  "$schema": "order-edit-preview",
+  "data": {
+    "changes": [
+      {
+        "field": "delivery_zone_id",
+        "label": "Zone de livraison",
+        "from": "Cocody › Angré",
+        "to": "Yopougon"
+      }
+    ],
+    "fees": {
+      "from": 1500,
+      "to": 2000
+    },
+    "cod": {
+      "from": 31500,
+      "to": 31500
+    },
+    "needs_approval": true
+  }
+}

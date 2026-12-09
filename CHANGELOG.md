@@ -1,5 +1,15 @@
 # Journal des versions
 
+## 1.18.0
+- Modification d'une course par l'e-commerçant :
+  - aperçu avant d'enregistrer : `POST /api/public/v1/orders/{code}/edit-preview` (mêmes champs que `PATCH`), schéma
+    `order-edit-preview` : `changes` (champ, libellé, avant, après), `fees` et `cod` (avant, après), `needs_approval`
+    (la modification attendra la validation de l'entreprise) ;
+  - modification en attente : champ facultatif `pending_change` sur la course (`changes`, `fees`, `cod`,
+    `requested_at`), `null` quand rien n'attend ; le webhook `order.updated` (champ `pending_change`) part quand la
+    demande est posée. Acceptée, elle arrive comme une modification ; refusée, avec le champ `change_request` (1.x).
+  Exemples `order-edit-preview`, `order-change-pending`. Ajouts seulement : rien ne change pour la version 1.17.
+
 ## 1.17.0
 - Expédition vers une autre ville par l'API publique : `POST /orders` et `PATCH /orders/{code}` acceptent
   `shipping_city` (ville de destination). Sans zone de livraison, la course prend la zone « Expédition » de
