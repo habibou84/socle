@@ -157,6 +157,21 @@ class ContractTest extends TestCase
         }
     }
 
+    public function test_an_order_for_another_city_says_where_and_with_which_carrier(): void
+    {
+        $delivery = Contract::example('order-shipped')['data']['delivery'];
+        $this->assertTrue($delivery['is_shipping']);
+        $this->assertSame(['city' => 'Bouaké', 'carrier' => 'UTB', 'reference' => 'TK-88213'], $delivery['shipping']);
+        $this->assertSame(2000, Contract::example('order-shipped')['data']['amounts']['shipping_fee']);
+
+        $wrong = Contract::example('order-shipped');
+        $wrong['data']['delivery']['is_shipping'] = 'oui';
+        $this->assertNotSame([], Contract::validate('order-response', $wrong));
+
+        // Champs facultatifs : une course d'une version plus ancienne de Jibiat reste valable
+        $this->assertArrayNotHasKey('is_shipping', Contract::example('order-pending')['data']['delivery']);
+    }
+
     public function test_statuses_and_events_match_the_schemas(): void
     {
         $order = Contract::schema('order');
