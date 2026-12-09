@@ -1,0 +1,51 @@
+{
+  "$schema": "balance-entries",
+  "data": [
+    {
+      "id": 903,
+      "type": "delivery_fee",
+      "type_label": "Frais de livraison",
+      "amount": -1500,
+      "description": "Livraison LV-7KQ2-M9XA",
+      "order": {
+        "tracking_code": "LV-7KQ2-M9XA",
+        "merchant_reference": "CMD-1042",
+        "recipient_name": "Fatou Diallo"
+      },
+      "payout": null,
+      "created_at": "{{now}}"
+    },
+    {
+      "id": 902,
+      "type": "cod_credit",
+      "type_label": "Encaissement",
+      "amount": 31500,
+      "description": "Encaissement LV-7KQ2-M9XA",
+      "order": {
+        "tracking_code": "LV-7KQ2-M9XA",
+        "merchant_reference": "CMD-1042",
+        "recipient_name": "Fatou Diallo"
+      },
+      "payout": null,
+      "created_at": "{{now}}"
+    },
+    {
+      "id": 880,
+      "type": "payout",
+      "type_label": "Reversement",
+      "amount": -30300,
+      "description": "Reversement RV-261020-00001",
+      "order": null,
+      "payout": {
+        "reference": "RV-261020-00001",
+        "status": "paid"
+      },
+      "created_at": "{{now}}"
+    }
+  ],
+  "meta": {
+    "current_page": 1,
+    "last_page": 1,
+    "total": 3
+  }
+}

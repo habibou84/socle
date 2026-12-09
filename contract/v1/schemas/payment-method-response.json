@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "payment-method-response.json",
+  "title": "Réponse avec un moyen de paiement (POST /payment-methods, PATCH /payment-methods/{id}, POST …/preferred)",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "$ref": "payment-method.json"
+    }
+  }
+}

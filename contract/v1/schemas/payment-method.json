@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "payment-method.json",
+  "title": "Moyen de paiement du marchand (comment il veut être payé)",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "number",
+    "is_preferred",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "wave",
+        "orange_money",
+        "mtn_momo",
+        "moov_money",
+        "bank"
+      ]
+    },
+    "type_label": {
+      "type": "string"
+    },
+    "number": {
+      "type": "string"
+    },
+    "display_number": {
+      "type": "string"
+    },
+    "holder_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bank_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payment_link": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "is_preferred": {
+      "type": "boolean"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "verified",
+        "rejected"
+      ]
+    },
+    "verified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "rejected_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  }
+}

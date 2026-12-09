@@ -1,0 +1,19 @@
+{
+  "$schema": "payment-method-response",
+  "data": {
+    "id": 13,
+    "type": "bank",
+    "type_label": "Virement bancaire",
+    "number": "CI008 01234 000123456789 55",
+    "display_number": "CI008 01234 000123456789 55",
+    "holder_name": "Boutique Awa SARL",
+    "bank_name": "SGCI",
+    "payment_link": null,
+    "is_preferred": false,
+    "status": "pending",
+    "verified_at": null,
+    "rejected_reason": null,
+    "summary": "Virement bancaire SGCI CI008 01234 000123456789 55",
+    "updated_at": "{{now}}"
+  }
+}
