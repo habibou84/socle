@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 1.17.0
+- Expédition vers une autre ville par l'API publique : `POST /orders` et `PATCH /orders/{code}` acceptent
+  `shipping_city` (ville de destination). Sans zone de livraison, la course prend la zone « Expédition » de
+  l'entreprise (course jusqu'à la gare) ; un `delivery_place` situé dans une ville non desservie directement devient
+  de lui-même une expédition vers cette ville. La course porte les champs facultatifs `delivery.is_shipping` et
+  `delivery.shipping` (`city`, puis `carrier` et `reference` une fois le colis déposé à la gare ; les frais du
+  transporteur restent dans `amounts.shipping_fee`). Exemple `order-shipped`. Ajouts seulement : rien ne change
+  pour la version 1.16.
+
 ## 1.16.0
 - Argent du marchand chez l'entreprise, pour Jibiat Marchand :
   - moyens de paiement (comment il veut être payé) : schémas `payment-method`, `payment-method-list`

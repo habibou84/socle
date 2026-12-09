@@ -135,6 +135,35 @@
             "null"
           ],
           "format": "date"
+        },
+        "is_shipping": {
+          "type": "boolean"
+        },
+        "shipping": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "city": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "carrier": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       }
     },
