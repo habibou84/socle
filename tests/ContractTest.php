@@ -25,7 +25,7 @@ class ContractTest extends TestCase
 
     public function test_every_schema_is_valid_json(): void
     {
-        $this->assertCount(28, Contract::schemas());
+        $this->assertCount(33, Contract::schemas());
         foreach (Contract::schemas() as $name) {
             $this->assertIsArray(Contract::schema($name), $name);
         }
@@ -124,6 +124,37 @@ class ContractTest extends TestCase
         $old = Contract::example('order-refused');
         $this->assertArrayNotHasKey('reassigned_to', $old['data']);
         $this->assertSame([], Contract::validate('order-response', $old));
+    }
+
+    public function test_the_merchant_reads_what_the_company_owes_and_says_how_to_be_paid(): void
+    {
+        $method = Contract::schema('payment-method')['properties'];
+        $this->assertSame(array_keys(Contract::PAYMENT_METHOD_TYPES), $method['type']['enum']);
+        $this->assertSame(Contract::PAYMENT_METHOD_STATUSES, $method['status']['enum']);
+
+        $list = Contract::example('payment-method-list');
+        $this->assertSame(Contract::PAYMENT_METHOD_MAX, $list['meta']['max']);
+        $this->assertSame([true, false], array_column($list['data'], 'is_preferred'));
+        $this->assertSame('pending', Contract::example('payment-method-created')['data']['status']);
+
+        $wrong = Contract::example('payment-method-created');
+        $wrong['data']['type'] = 'cash';
+        $this->assertNotSame([], Contract::validate('payment-method-response', $wrong));
+
+        // Solde : ce qui peut être reversé + l'argent encore chez les livreurs = ce que l'entreprise doit
+        $balance = Contract::example('balance')['data'];
+        $this->assertSame($balance['unpaid_total'], $balance['available'] + $balance['pending_cash']);
+        $none = Contract::example('balance');
+        $none['data']['preferred_payment_method'] = null;
+        $none['data']['last_payout'] = null;
+        $this->assertSame([], Contract::validate('balance', $none));
+        $wrong = Contract::example('balance');
+        $wrong['data']['preferred_payment_method']['status'] = 'ok';
+        $this->assertNotSame([], Contract::validate('balance', $wrong));
+
+        foreach (Contract::example('balance-entries')['data'] as $entry) {
+            $this->assertSame(Contract::BALANCE_ENTRY_TYPES[$entry['type']], $entry['type_label']);
+        }
     }
 
     public function test_statuses_and_events_match_the_schemas(): void

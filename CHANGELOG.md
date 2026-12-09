@@ -1,5 +1,18 @@
 # Journal des versions
 
+## 1.16.0
+- Argent du marchand chez l'entreprise, pour Jibiat Marchand :
+  - moyens de paiement (comment il veut être payé) : schémas `payment-method`, `payment-method-list`
+    (`GET /api/public/v1/payment-methods`), `payment-method-response` (`POST /payment-methods`,
+    `PATCH /payment-methods/{id}`, `POST /payment-methods/{id}/preferred` ; `DELETE /payment-methods/{id}` répond 204) ;
+    `Contract::PAYMENT_METHOD_TYPES`, `Contract::PAYMENT_METHOD_STATUSES`, `Contract::PAYMENT_METHOD_MAX`. Ce que le
+    marchand ajoute ou change reste `pending` jusqu'à la vérification de l'entreprise ;
+  - solde tenu par l'entreprise : schéma `balance` (`GET /api/public/v1/balance` : `available` à reverser,
+    `pending_cash` encore chez les livreurs, `unpaid_total` = les deux) et `balance-entries`
+    (`GET /api/public/v1/balance/entries`, filtres `unpaid`, `from`, `to`, `per_page`) ; `Contract::BALANCE_ENTRY_TYPES`.
+  - portée de clé `payouts:write` pour écrire les moyens de paiement ; la lecture reste sous `payouts:read`.
+  Ajouts seulement : rien ne change pour la version 1.15.
+
 ## 1.15.0
 - Colis en retour réaffecté à une autre course du même e-commerçant (même article) : nouveau statut final
   `reassigned` pour la course d'origine, champs facultatifs `reassigned_to` (code de la nouvelle course) et

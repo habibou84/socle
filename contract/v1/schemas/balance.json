@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "balance.json",
+  "title": "Solde du marchand chez l'entreprise (GET /balance)",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "currency",
+        "available",
+        "pending_cash",
+        "unpaid_total"
+      ],
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "available": {
+          "type": "integer"
+        },
+        "pending_cash": {
+          "type": "integer"
+        },
+        "unpaid_total": {
+          "type": "integer"
+        },
+        "last_payout": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "reference": {
+              "type": "string"
+            },
+            "net_amount": {
+              "type": "integer"
+            },
+            "paid_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          }
+        },
+        "preferred_payment_method": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "id",
+            "type",
+            "status"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "wave",
+                "orange_money",
+                "mtn_momo",
+                "moov_money",
+                "bank"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "verified",
+                "rejected"
+              ]
+            },
+            "summary": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

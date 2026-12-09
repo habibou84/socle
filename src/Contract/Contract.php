@@ -14,7 +14,7 @@ use InvalidArgumentException;
  */
 final class Contract
 {
-    public const VERSION = '1.15';
+    public const VERSION = '1.16';
 
     /** Statuts d'une course (champ « status ») */
     public const ORDER_STATUSES = [
@@ -130,6 +130,44 @@ final class Contract
 
     /** Remises que le marchand peut encore confirmer ou contester */
     public const RETURN_HANDOVER_OPEN_STATUSES = ['pending', 'unconfirmed'];
+
+    /**
+     * Moyens par lesquels le marchand veut être payé (champ « type » de payment-method, depuis 1.16). Un numéro de
+     * téléphone pour le mobile money, un RIB pour « bank » (avec « bank_name »).
+     */
+    public const PAYMENT_METHOD_TYPES = [
+        'wave' => 'Wave',
+        'orange_money' => 'Orange Money',
+        'mtn_momo' => 'MTN MoMo',
+        'moov_money' => 'Moov Money',
+        'bank' => 'Virement bancaire',
+    ];
+
+    /**
+     * État d'un moyen de paiement (1.16) : ce que le marchand ajoute ou change reste « pending » jusqu'à la
+     * vérification de l'entreprise ; « rejected » porte « rejected_reason ».
+     */
+    public const PAYMENT_METHOD_STATUSES = ['pending', 'verified', 'rejected'];
+
+    /** Moyens de paiement au plus par marchand (champ « meta.max » de payment-method-list) */
+    public const PAYMENT_METHOD_MAX = 6;
+
+    /**
+     * Mouvements du solde (champ « type » de balance-entries, depuis 1.16) : montant positif = dû au marchand,
+     * négatif = retenu ou déjà reversé. Un type inconnu ne doit rien casser : « type_label » le nomme.
+     */
+    public const BALANCE_ENTRY_TYPES = [
+        'cod_credit' => 'Encaissement',
+        'delivery_fee' => 'Frais de livraison',
+        'return_fee' => 'Frais de retour',
+        'shipping_fee' => 'Frais d\'expédition',
+        'other_fee' => 'Autres frais',
+        'storage_fee' => 'Frais de stockage',
+        'lost_compensation' => 'Indemnité colis perdu',
+        'live_fee' => 'Outil live',
+        'adjustment' => 'Ajustement',
+        'payout' => 'Reversement',
+    ];
 
     public static function path(string $relative = ''): string
     {

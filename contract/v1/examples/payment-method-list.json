@@ -1,0 +1,40 @@
+{
+  "$schema": "payment-method-list",
+  "data": [
+    {
+      "id": 12,
+      "type": "wave",
+      "type_label": "Wave",
+      "number": "+2250709980885",
+      "display_number": "07 09 98 08 85",
+      "holder_name": "Awa Koné",
+      "bank_name": null,
+      "payment_link": null,
+      "is_preferred": true,
+      "status": "verified",
+      "verified_at": "{{now}}",
+      "rejected_reason": null,
+      "summary": "Wave 07 09 98 08 85",
+      "updated_at": "{{now}}"
+    },
+    {
+      "id": 13,
+      "type": "bank",
+      "type_label": "Virement bancaire",
+      "number": "CI008 01234 000123456789 55",
+      "display_number": "CI008 01234 000123456789 55",
+      "holder_name": "Boutique Awa SARL",
+      "bank_name": "SGCI",
+      "payment_link": null,
+      "is_preferred": false,
+      "status": "pending",
+      "verified_at": null,
+      "rejected_reason": null,
+      "summary": "Virement bancaire SGCI CI008 01234 000123456789 55",
+      "updated_at": "{{now}}"
+    }
+  ],
+  "meta": {
+    "max": 6
+  }
+}
