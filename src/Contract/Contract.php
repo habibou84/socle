@@ -14,7 +14,7 @@ use InvalidArgumentException;
  */
 final class Contract
 {
-    public const VERSION = '1.19';
+    public const VERSION = '1.20';
 
     /** Statuts d'une course (champ « status ») */
     public const ORDER_STATUSES = [
@@ -151,6 +151,19 @@ final class Contract
 
     /** Moyens de paiement au plus par marchand (champ « meta.max » de payment-method-list) */
     public const PAYMENT_METHOD_MAX = 6;
+
+    /**
+     * Mouvements de stock (champ « type » de stock-movement-list, depuis 1.20). Un type inconnu ne doit rien casser :
+     * « type_label » le nomme.
+     */
+    public const STOCK_MOVEMENT_TYPES = [
+        'receipt' => 'Entrée',
+        'withdrawal' => 'Retrait',
+        'adjustment' => 'Inventaire',
+        'reservation' => 'Réservé',
+        'release' => 'Libéré',
+        'shipment' => 'Livré',
+    ];
 
     /**
      * Mouvements du solde (champ « type » de balance-entries, depuis 1.16) : montant positif = dû au marchand,

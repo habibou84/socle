@@ -1,0 +1,42 @@
+{
+  "$schema": "product-list",
+  "data": [
+    {
+      "id": 31,
+      "sku": "ROBE-WAX-M",
+      "name": "Robe wax M",
+      "description": null,
+      "price": 15000,
+      "weight_kg": 0.4,
+      "low_stock_threshold": 3,
+      "is_active": true,
+      "levels": [
+        {
+          "hub_id": null,
+          "label": "Chez le marchand",
+          "on_hand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        {
+          "hub_id": 2,
+          "label": "Entrepôt Cocody",
+          "on_hand": 12,
+          "reserved": 2,
+          "available": 10
+        }
+      ],
+      "on_hand": 12,
+      "reserved": 2,
+      "available": 10,
+      "is_low": false,
+      "created_at": "{{now}}"
+    }
+  ],
+  "meta": {
+    "current_page": 1,
+    "last_page": 1,
+    "per_page": 50,
+    "total": 1
+  }
+}

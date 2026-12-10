@@ -1,0 +1,15 @@
+{
+  "$schema": "stock-webhook",
+  "id": "evt_07",
+  "event": "stock.low",
+  "created_at": "{{now}}",
+  "data": {
+    "product": {
+      "id": 31,
+      "sku": "ROBE-WAX-M",
+      "name": "Robe wax M",
+      "available": 3,
+      "low_stock_threshold": 3
+    }
+  }
+}

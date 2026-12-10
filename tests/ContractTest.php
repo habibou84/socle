@@ -25,7 +25,7 @@ class ContractTest extends TestCase
 
     public function test_every_schema_is_valid_json(): void
     {
-        $this->assertCount(35, Contract::schemas());
+        $this->assertCount(40, Contract::schemas());
         foreach (Contract::schemas() as $name) {
             $this->assertIsArray(Contract::schema($name), $name);
         }
@@ -183,6 +183,24 @@ class ContractTest extends TestCase
         $wrong = Contract::example('returning-parcel-list');
         unset($wrong['data'][0]['tracking_code']);
         $this->assertNotSame([], Contract::validate('returning-parcel-list', $wrong));
+    }
+
+    public function test_stock_at_the_company_is_read_and_declared(): void
+    {
+        $product = Contract::example('product-list')['data'][0];
+        $this->assertSame($product['on_hand'] - $product['reserved'], $product['available']);
+        // Un produit tout juste déclaré : aucun stock tant que l'entreprise n'a pas enregistré le dépôt
+        $this->assertSame([], Contract::example('product-created')['data']['levels']);
+
+        foreach (Contract::example('stock-movement-list')['data'] as $movement) {
+            $this->assertSame(Contract::STOCK_MOVEMENT_TYPES[$movement['type']], $movement['type_label']);
+        }
+        $this->assertContains('stock.low', Contract::WEBHOOK_EVENTS);
+        $this->assertSame('stock.low', Contract::example('webhook-stock-low')['event']);
+
+        $wrong = Contract::example('webhook-stock-low');
+        unset($wrong['data']['product']['available']);
+        $this->assertNotSame([], Contract::validate('stock-webhook', $wrong));
     }
 
     public function test_a_change_is_previewed_then_waits_for_the_company(): void

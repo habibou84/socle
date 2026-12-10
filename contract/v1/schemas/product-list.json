@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "product-list.json",
+  "title": "Produits et stock (GET /products)",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "$ref": "product.json"
+      }
+    },
+    "meta": {
+      "type": "object"
+    }
+  }
+}

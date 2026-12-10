@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stock-webhook.json",
+  "title": "Webhook stock.low",
+  "type": "object",
+  "required": [
+    "id",
+    "event",
+    "created_at",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "event": {
+      "type": "string",
+      "enum": [
+        "stock.low"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "product"
+      ],
+      "properties": {
+        "product": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "available"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "sku": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "available": {
+              "type": "integer"
+            },
+            "low_stock_threshold": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

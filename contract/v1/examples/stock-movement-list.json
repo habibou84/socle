@@ -1,0 +1,47 @@
+{
+  "$schema": "stock-movement-list",
+  "data": [
+    {
+      "id": 204,
+      "type": "shipment",
+      "type_label": "Livré",
+      "product": {
+        "id": 31,
+        "name": "Robe wax M",
+        "sku": "ROBE-WAX-M"
+      },
+      "hub_id": 2,
+      "location": "Entrepôt Cocody",
+      "on_hand_change": -1,
+      "reserved_change": -1,
+      "on_hand_after": 12,
+      "tracking_code": "LV-7Q2M9K",
+      "note": null,
+      "created_at": "{{now}}"
+    },
+    {
+      "id": 198,
+      "type": "receipt",
+      "type_label": "Entrée",
+      "product": {
+        "id": 31,
+        "name": "Robe wax M",
+        "sku": "ROBE-WAX-M"
+      },
+      "hub_id": 2,
+      "location": "Entrepôt Cocody",
+      "on_hand_change": 13,
+      "reserved_change": 0,
+      "on_hand_after": 13,
+      "tracking_code": null,
+      "note": "Dépôt du lundi",
+      "created_at": "{{now}}"
+    }
+  ],
+  "meta": {
+    "current_page": 1,
+    "last_page": 1,
+    "per_page": 50,
+    "total": 2
+  }
+}

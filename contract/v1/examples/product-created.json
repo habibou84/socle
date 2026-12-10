@@ -1,0 +1,19 @@
+{
+  "$schema": "product-response",
+  "data": {
+    "id": 32,
+    "sku": "SAC-CUIR",
+    "name": "Sac en cuir",
+    "description": null,
+    "price": 25000,
+    "weight_kg": null,
+    "low_stock_threshold": 2,
+    "is_active": true,
+    "levels": [],
+    "on_hand": 0,
+    "reserved": 0,
+    "available": 0,
+    "is_low": true,
+    "created_at": "{{now}}"
+  }
+}

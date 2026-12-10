@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stock-movement-list.json",
+  "title": "Mouvements de stock (GET /stock/movements)",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "type_label",
+          "product",
+          "hub_id",
+          "location",
+          "on_hand_change",
+          "reserved_change",
+          "created_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "type_label": {
+            "type": "string"
+          },
+          "product": {
+            "type": "object",
+            "required": [
+              "id",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "sku": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "hub_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "location": {
+            "type": "string"
+          },
+          "on_hand_change": {
+            "type": "integer"
+          },
+          "reserved_change": {
+            "type": "integer"
+          },
+          "on_hand_after": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tracking_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object"
+    }
+  }
+}
