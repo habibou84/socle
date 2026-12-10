@@ -1,0 +1,50 @@
+{
+  "$schema": "report-deliveries",
+  "data": {
+    "period": {
+      "from": "{{today-29}}",
+      "to": "{{today}}"
+    },
+    "delivered": 39,
+    "first_attempt_rate": 87.2,
+    "average_attempts": 1.15,
+    "same_day_rate": 74.4,
+    "delays": {
+      "to_pickup": 95,
+      "pickup_to_delivery": 140,
+      "total": 250
+    },
+    "failed_attempts": 6,
+    "failure_reasons": [
+      {
+        "label": "Client injoignable",
+        "count": 4
+      },
+      {
+        "label": "Refusé par le client",
+        "count": 2
+      }
+    ],
+    "outcomes": {
+      "delivered": 39,
+      "rescheduled": 4,
+      "returned": 1,
+      "lost": 0,
+      "cancelled": 1
+    },
+    "zones": [
+      {
+        "name": "Cocody",
+        "delivered": 21,
+        "failed": 2,
+        "success_rate": 91.3
+      },
+      {
+        "name": "Yopougon",
+        "delivered": 18,
+        "failed": 4,
+        "success_rate": 81.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "report-deliveries.json",
+  "title": "Qualité des livraisons (GET /reports/deliveries)",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "period",
+        "delivered",
+        "first_attempt_rate",
+        "same_day_rate",
+        "delays",
+        "failed_attempts",
+        "failure_reasons",
+        "outcomes",
+        "zones"
+      ],
+      "properties": {
+        "period": {
+          "type": "object",
+          "required": [
+            "from",
+            "to"
+          ],
+          "properties": {
+            "from": {
+              "type": "string",
+              "format": "date"
+            },
+            "to": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        },
+        "delivered": {
+          "type": "integer"
+        },
+        "first_attempt_rate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "average_attempts": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "same_day_rate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "delays": {
+          "type": "object",
+          "required": [
+            "to_pickup",
+            "pickup_to_delivery",
+            "total"
+          ],
+          "properties": {
+            "to_pickup": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "pickup_to_delivery": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "total": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "failed_attempts": {
+          "type": "integer"
+        },
+        "failure_reasons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "count"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "outcomes": {
+          "type": "object",
+          "required": [
+            "delivered",
+            "rescheduled",
+            "returned",
+            "lost",
+            "cancelled"
+          ],
+          "properties": {
+            "delivered": {
+              "type": "integer"
+            },
+            "rescheduled": {
+              "type": "integer"
+            },
+            "returned": {
+              "type": "integer"
+            },
+            "lost": {
+              "type": "integer"
+            },
+            "cancelled": {
+              "type": "integer"
+            }
+          }
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "delivered",
+              "failed",
+              "success_rate"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "delivered": {
+                "type": "integer"
+              },
+              "failed": {
+                "type": "integer"
+              },
+              "success_rate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

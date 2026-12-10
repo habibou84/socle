@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 1.21.0
+- Statistiques de livraison du marchand chez l'entreprise :
+  - `GET /api/public/v1/reports/summary` (existait sans schéma) : schéma `report-summary` (volumes par état, montants
+    encaissés, frais, net, taux de livraison) ;
+  - `GET /api/public/v1/reports/deliveries` (portée `orders:read` ; `from`, `to`, un an au plus, par défaut le mois
+    en cours) : schéma `report-deliveries` : réussite au premier passage, livraison le jour même, délais médians en
+    minutes, motifs d'échec, issues et communes de livraison. Un taux est `null` quand rien n'a été livré.
+  Exemples `report-summary`, `report-deliveries`. Ajouts seulement : rien ne change pour la version 1.20.
+
 ## 1.20.0
 - Stock du marchand à l'entrepôt de l'entreprise :
   - `GET /api/public/v1/products` (portée `stock:read`, existait sans schéma) : schémas `product` et `product-list`

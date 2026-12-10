@@ -25,7 +25,7 @@ class ContractTest extends TestCase
 
     public function test_every_schema_is_valid_json(): void
     {
-        $this->assertCount(40, Contract::schemas());
+        $this->assertCount(42, Contract::schemas());
         foreach (Contract::schemas() as $name) {
             $this->assertIsArray(Contract::schema($name), $name);
         }
@@ -201,6 +201,22 @@ class ContractTest extends TestCase
         $wrong = Contract::example('webhook-stock-low');
         unset($wrong['data']['product']['available']);
         $this->assertNotSame([], Contract::validate('stock-webhook', $wrong));
+    }
+
+    public function test_reports_give_the_period_and_the_quality_of_deliveries(): void
+    {
+        $summary = Contract::example('report-summary')['data'];
+        $this->assertSame($summary['amounts']['collected'] - $summary['amounts']['fees'] - $summary['amounts']['shipping_fees'] - $summary['amounts']['other_fees'], $summary['amounts']['net_to_merchant']);
+
+        $quality = Contract::example('report-deliveries')['data'];
+        $this->assertSame($quality['failed_attempts'], array_sum(array_column($quality['failure_reasons'], 'count')));
+        $this->assertSame($summary['period']['from'], $quality['period']['from']);
+
+        // Aucune livraison sur la période : les taux sont nuls, pas zéro
+        $empty = Contract::example('report-deliveries');
+        $empty['data'] = ['delivered' => 0, 'first_attempt_rate' => null, 'same_day_rate' => null, 'failure_reasons' => [], 'zones' => [],
+            'delays' => ['to_pickup' => null, 'pickup_to_delivery' => null, 'total' => null]] + $empty['data'];
+        $this->assertSame([], Contract::validate('report-deliveries', $empty));
     }
 
     public function test_a_change_is_previewed_then_waits_for_the_company(): void
