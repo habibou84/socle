@@ -1,0 +1,14 @@
+{
+  "phone": "+2250709980885",
+  "reports": {
+    "daily": {
+      "active": true,
+      "send_time": "19:00"
+    },
+    "weekly": {
+      "active": false,
+      "send_time": "09:00",
+      "weekday": 1
+    }
+  }
+}

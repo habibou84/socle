@@ -333,4 +333,60 @@ class ContractTest extends TestCase
         $unknown['data']['status'] = 'lost';
         $this->assertNotSame([], Contract::validate('return-handover-response', $unknown));
     }
+
+    public function test_every_write_route_has_a_strict_request_schema_and_an_example(): void
+    {
+        $this->assertSame('1.23', Contract::VERSION);
+        $names = array_values(array_unique(array_filter(Contract::REQUESTS)));
+        sort($names);
+        $this->assertSame(Contract::requests(), $names);
+
+        $strict = function (array $schema, string $where) use (&$strict): void {
+            if (in_array('object', (array) ($schema['type'] ?? []), true)) {
+                $this->assertFalse($schema['additionalProperties'] ?? true, "{$where} doit refuser les champs inconnus");
+                foreach ($schema['required'] ?? [] as $key) {
+                    $this->assertArrayHasKey($key, $schema['properties'], "{$where}.{$key}");
+                }
+            }
+            foreach ($schema['properties'] ?? [] as $key => $sub) {
+                $strict($sub, "{$where}.{$key}");
+            }
+            if (isset($schema['items'])) {
+                $strict($schema['items'], "{$where}[]");
+            }
+        };
+        foreach (Contract::REQUESTS as $route => $name) {
+            if ($name === null) {
+                continue;
+            }
+            $strict(Contract::requestSchema($name), $name);
+            [$method, $path] = explode(' ', $route);
+            $this->assertSame([], Contract::validateRequest($method, str_replace(['{tracking_code}', '{method}', '{product}'], ['LV-7K2M-QX9P', '3', '7'], $path), Contract::requestExample($name)), $route);
+        }
+    }
+
+    public function test_a_request_is_checked_against_its_route(): void
+    {
+        // Adresse complète, code de suivi dans le chemin
+        $this->assertSame('POST /orders/{tracking_code}/cancel', Contract::requestRoute('post', 'https://rapide.jibiat.com/api/public/v1/orders/LV-7K2M-QX9P/cancel'));
+        $this->assertSame('PATCH /orders/{tracking_code}', Contract::requestRoute('PATCH', '/orders/LV-7K2M-QX9P'));
+        $this->assertNull(Contract::requestRoute('POST', '/orders/LV-7K2M-QX9P/unknown'));
+
+        // Champ mal nommé, type faux, champ obligatoire absent, valeur hors liste
+        $this->assertSame(
+            ['POST /orders — $.recipient_phone : champ obligatoire absent', 'POST /orders — $.cod_amount : champ inconnu du contrat'],
+            Contract::validateRequest('POST', '/orders', ['cod_amount' => 5000]),
+        );
+        $this->assertNotSame([], Contract::validateRequest('POST', '/orders', ['recipient_phone' => '+2250506070809', 'items' => [['quantity' => 1, 'qty' => 2]]]));
+        $this->assertNotSame([], Contract::validateRequest('POST', '/quotes', ['delivery_zone_id' => '14']));
+        $this->assertNotSame([], Contract::validateRequest('POST', '/orders/LV-1/decision', ['decision' => 'later']));
+        $this->assertNotSame([], Contract::validateRequest('PUT', '/report-schedule', ['reports' => ['monthly' => ['active' => true, 'send_time' => '19:00']]]));
+
+        // Sans corps, route inconnue, lecture
+        $this->assertSame([], Contract::validateRequest('POST', '/payment-methods/3/preferred', []));
+        $this->assertSame(['POST /payment-methods/{method}/preferred : aucun corps attendu'], Contract::validateRequest('POST', '/payment-methods/3/preferred', ['x' => 1]));
+        $this->assertCount(1, Contract::validateRequest('POST', '/coupons', []));
+        $this->assertSame([], Contract::validateRequest('GET', '/orders', ['per_page' => 5]));
+        $this->assertSame([], Contract::validateRequest('DELETE', '/webhooks/4', []));
+    }
 }

@@ -1,0 +1,6 @@
+{
+  "recipient_phone": "+2250506070809",
+  "delivery_landmark": "Portail bleu",
+  "delivery_scheduled_date": "{{today+2}}",
+  "items_amount": 30000
+}

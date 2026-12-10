@@ -1,0 +1,5 @@
+{
+  "decision": "redeliver",
+  "date": "{{today+1}}",
+  "note": "Le client sera présent après 16 h"
+}

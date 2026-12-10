@@ -1,0 +1,19 @@
+{
+  "store_name": "Awa Mode",
+  "store_url": "https://awa.jibiat.com",
+  "referred": true,
+  "signed_up_at": "{{now}}",
+  "plan": {
+    "name": "Pro",
+    "status": "active"
+  },
+  "commission": {
+    "rate": 0.2,
+    "months": 12,
+    "ends_at": null,
+    "currency": "XOF",
+    "earned_total": 24000,
+    "earned_month": 2000,
+    "paid_total": 20000
+  }
+}

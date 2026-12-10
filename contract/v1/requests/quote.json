@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requests/quote.json",
+  "title": "Devis (POST /quotes)",
+  "type": "object",
+  "properties": {
+    "pickup_zone_id": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "delivery_zone_id": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "is_express": {
+      "type": "boolean"
+    },
+    "is_fragile": {
+      "type": "boolean"
+    },
+    "weight_kg": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

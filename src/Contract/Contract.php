@@ -14,7 +14,7 @@ use InvalidArgumentException;
  */
 final class Contract
 {
-    public const VERSION = '1.22';
+    public const VERSION = '1.23';
 
     /** Statuts d'une course (champ « status ») */
     public const ORDER_STATUSES = [
@@ -182,6 +182,35 @@ final class Contract
         'payout' => 'Reversement',
     ];
 
+    /**
+     * Envois du marchand à l'API publique (contrat 1.23) : schéma du corps de chaque route d'écriture, dans
+     * « requests/ ». null : la route ne prend pas de corps. Ces schémas sont stricts : un champ inconnu est une erreur.
+     */
+    public const REQUESTS = [
+        'POST /orders' => 'order-create',
+        'PATCH /orders/{tracking_code}' => 'order-update',
+        'POST /orders/{tracking_code}/edit-preview' => 'order-update',
+        'POST /orders/{tracking_code}/cancel' => 'order-cancel',
+        'POST /orders/{tracking_code}/decision' => 'order-decision',
+        'POST /orders/{tracking_code}/reschedule' => 'order-reschedule',
+        'POST /orders/{tracking_code}/return-request' => 'order-return-request',
+        'POST /orders/{tracking_code}/notes' => 'order-note',
+        'POST /orders/{tracking_code}/rating' => 'order-rating',
+        'POST /quotes' => 'quote',
+        'POST /webhooks' => 'webhook',
+        'POST /payment-methods' => 'payment-method',
+        'PATCH /payment-methods/{method}' => 'payment-method-update',
+        'POST /payment-methods/{method}/preferred' => null,
+        'POST /products' => 'product-create',
+        'PATCH /products/{product}' => 'product-update',
+        'POST /return-handovers/{reference}/confirm' => null,
+        'POST /return-handovers/{reference}/dispute' => null,
+        'PUT /merchant-app' => 'merchant-app',
+        'PUT /pickup-location' => 'pickup-location',
+        'PUT /report-schedule' => 'report-schedule',
+        'POST /labels' => 'labels',
+    ];
+
     public static function path(string $relative = ''): string
     {
         return dirname(__DIR__, 2).'/contract/v1'.($relative !== '' ? '/'.ltrim($relative, '/') : '');
@@ -238,6 +267,79 @@ final class Contract
     public static function validate(string $schema, mixed $data): array
     {
         return (new SchemaValidator(fn (string $name) => self::schema($name)))->validate($data, self::schema($schema));
+    }
+
+    /**
+     * @return list<string> noms des schémas d'envoi (« order-create »)
+     */
+    public static function requests(): array
+    {
+        return self::names('requests');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function requestSchema(string $name): array
+    {
+        return self::read("requests/{$name}.json");
+    }
+
+    /**
+     * Exemple de corps envoyé par le marchand (mêmes dates relatives que les exemples de réponses)
+     *
+     * @return array<string, mixed>
+     */
+    public static function requestExample(string $name): array
+    {
+        return self::read("request-examples/{$name}.json", dates: true);
+    }
+
+    /**
+     * Route du contrat (« POST /orders/{tracking_code}/cancel ») pour une méthode et un chemin réels. Le chemin peut
+     * être une adresse complète : seule la partie après « /api/public/v1 » compte. null : route inconnue.
+     */
+    public static function requestRoute(string $method, string $path): ?string
+    {
+        $path = (string) parse_url($path, PHP_URL_PATH);
+        if (($at = strpos($path, '/api/public/v1')) !== false) {
+            $path = substr($path, $at + strlen('/api/public/v1'));
+        }
+        $actual = strtoupper($method).' /'.trim($path, '/');
+        foreach (array_keys(self::REQUESTS) as $route) {
+            if (preg_match('#^'.preg_replace('/\\\{\w+\\\}/', '[^/]+', preg_quote($route, '#')).'$#', $actual)) {
+                return $route;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Vérifie un envoi du marchand : la route d'écriture existe dans le contrat et le corps respecte son schéma,
+     * sans champ inconnu. Les lectures et suppressions (GET, DELETE) n'ont pas de corps : rien à vérifier.
+     *
+     * @param  array<mixed>  $body
+     * @return list<string> erreurs, vide si l'envoi est conforme
+     */
+    public static function validateRequest(string $method, string $path, array $body): array
+    {
+        if (! in_array(strtoupper($method), ['POST', 'PUT', 'PATCH'], true)) {
+            return [];
+        }
+        $route = self::requestRoute($method, $path);
+        if ($route === null) {
+            return [strtoupper($method).' '.$path.' : route d\'écriture inconnue du contrat'];
+        }
+        $schema = self::REQUESTS[$route];
+        if ($schema === null) {
+            return $body === [] ? [] : ["{$route} : aucun corps attendu"];
+        }
+
+        return array_map(
+            fn (string $error) => "{$route} — {$error}",
+            (new SchemaValidator(fn (string $name) => self::requestSchema($name)))->validate($body, self::requestSchema($schema)),
+        );
     }
 
     /**

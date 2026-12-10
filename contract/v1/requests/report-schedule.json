@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requests/report-schedule.json",
+  "title": "Rythme du point (PUT /report-schedule)",
+  "type": "object",
+  "properties": {
+    "phone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reports": {
+      "type": "object",
+      "properties": {
+        "daily": {
+          "type": "object",
+          "required": [
+            "active",
+            "send_time"
+          ],
+          "properties": {
+            "active": {
+              "type": "boolean"
+            },
+            "send_time": {
+              "type": "string"
+            },
+            "weekday": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "weekly": {
+          "type": "object",
+          "required": [
+            "active",
+            "send_time"
+          ],
+          "properties": {
+            "active": {
+              "type": "boolean"
+            },
+            "send_time": {
+              "type": "string"
+            },
+            "weekday": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

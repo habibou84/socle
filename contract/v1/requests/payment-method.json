@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requests/payment-method.json",
+  "title": "Moyen de paiement (POST /payment-methods)",
+  "type": "object",
+  "required": [
+    "type",
+    "number"
+  ],
+  "properties": {
+    "type": {
+      "type": "string"
+    },
+    "number": {
+      "type": "string"
+    },
+    "holder_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bank_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payment_link": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "is_preferred": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

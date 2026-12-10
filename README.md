@@ -64,6 +64,19 @@ Les deux côtés le testent :
 - **Jibiat Marchand** (client) simule Jibiat avec les exemples et vérifie qu'il les comprend tous (chaque statut
   a son équivalent, dates, décision attendue, retour, encaissement, photos).
 
+### Envois du marchand (1.23)
+Les corps envoyés à l'API publique ont leurs schémas dans `contract/v1/requests/` (exemples dans
+`contract/v1/request-examples/`). Ils sont stricts : un champ que l'API ne connaît pas est une erreur, au lieu d'être
+ignoré en silence. `Contract::REQUESTS` relie chaque route d'écriture à son schéma.
+
+```php
+Contract::validateRequest('POST', '/orders', $corps);   // [] si conforme, sinon la liste des erreurs
+```
+
+- Jibiat : `PublicContractTest` compare chaque schéma aux règles de validation réelles de la route.
+- Jibiat Marchand : `tests/TestCase.php` vérifie chaque envoi fait pendant les tests.
+- Ajouter un champ à une route : le schéma ici d'abord, puis la règle dans Jibiat, puis l'envoi dans Jibiat Marchand.
+
 ### Lieux communs (1.7)
 
 Les deux applications utilisent la même liste de lieux, `Jibiat\Socle\Places\Places` :

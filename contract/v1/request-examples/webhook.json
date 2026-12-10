@@ -1,0 +1,8 @@
+{
+  "url": "https://boutique.example/webhooks/carriers/1f0c",
+  "events": [
+    "order.status_changed",
+    "payout.paid"
+  ],
+  "description": "Jibiat Marchand"
+}

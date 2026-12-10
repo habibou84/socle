@@ -1,0 +1,22 @@
+{
+  "merchant_reference": "#1001-1",
+  "recipient_name": "Fatou Diallo",
+  "recipient_phone": "+2250506070809",
+  "delivery_zone_id": 14,
+  "delivery_address": "Cité Arcades",
+  "delivery_landmark": "Face pharmacie",
+  "delivery_scheduled_date": "{{today+1}}",
+  "pickup_zone_id": 12,
+  "pickup_address": "Riviera 2",
+  "items_amount": 31500,
+  "fee_payer": "recipient",
+  "is_fragile": false,
+  "items": [
+    {
+      "label": "Robe wax — S",
+      "quantity": 2,
+      "unit_price": 15000
+    }
+  ],
+  "notify_merchant": false
+}
