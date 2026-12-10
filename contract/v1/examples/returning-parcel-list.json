@@ -1,0 +1,22 @@
+{
+  "$schema": "returning-parcel-list",
+  "data": [
+    {
+      "tracking_code": "LV-7Q2M9K",
+      "merchant_reference": "CMD-1042",
+      "status": "delivery_failed",
+      "status_label": "Échec de livraison",
+      "recipient_name": "Mariam Touré",
+      "zone": "Cocody, Abidjan",
+      "content": "1 × Robe wax M",
+      "items": [
+        {
+          "label": "Robe wax M",
+          "quantity": 1
+        }
+      ],
+      "items_amount": 15000,
+      "created_at": "{{now}}"
+    }
+  ]
+}

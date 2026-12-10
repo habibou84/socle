@@ -44,7 +44,7 @@ Configuration (`config/services.php` de l'application) :
   `webhook-created`, `error`, `directory`, `directory-quotes`, `connect-token`, `connect-direct-request`, `connect-direct`,
   `connect-decision`, `merchant-app`, `premium-card-request`, `premium-card`, `premium-card-list`, `return-handover`,
   `return-handover-list`, `return-handover-response`, `return-handover-webhook`, `payment-method`, `payment-method-list`,
-  `payment-method-response`, `balance`, `balance-entries`, `order-edit-preview`). La course porte `ratings` depuis la 1.3, `label_url` depuis la 1.5, `cancellation` depuis la 1.9, `reschedule` depuis la 1.10, `return_cause` depuis la 1.11, `reassigned_to` et `reassigned_from` depuis la 1.15, `delivery.is_shipping` et `delivery.shipping` depuis la 1.17, `pending_change` depuis la 1.18. Seuls les champs réellement lus sont obligatoires ; les champs en plus sont permis.
+  `payment-method-response`, `balance`, `balance-entries`, `order-edit-preview`, `returning-parcel-list`). La course porte `ratings` depuis la 1.3, `label_url` depuis la 1.5, `cancellation` depuis la 1.9, `reschedule` depuis la 1.10, `return_cause` depuis la 1.11, `reassigned_to` et `reassigned_from` depuis la 1.15, `delivery.is_shipping` et `delivery.shipping` depuis la 1.17, `pending_change` depuis la 1.18. Seuls les champs réellement lus sont obligatoires ; les champs en plus sont permis.
 - `examples/` : des réponses et webhooks réels, chacun avec son schéma (`"$schema": "order-response"`). Les dates
   relatives s'écrivent `{{today}}`, `{{today+1}}`, `{{now}}`.
 

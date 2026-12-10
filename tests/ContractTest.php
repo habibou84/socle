@@ -25,7 +25,7 @@ class ContractTest extends TestCase
 
     public function test_every_schema_is_valid_json(): void
     {
-        $this->assertCount(34, Contract::schemas());
+        $this->assertCount(35, Contract::schemas());
         foreach (Contract::schemas() as $name) {
             $this->assertIsArray(Contract::schema($name), $name);
         }
@@ -170,6 +170,19 @@ class ContractTest extends TestCase
 
         // Champs facultatifs : une course d'une version plus ancienne de Jibiat reste valable
         $this->assertArrayNotHasKey('is_shipping', Contract::example('order-pending')['data']['delivery']);
+    }
+
+    public function test_returning_parcels_are_listed_by_tracking_code(): void
+    {
+        $parcel = Contract::example('returning-parcel-list')['data'][0];
+        $this->assertStringStartsWith('LV-', $parcel['tracking_code']);
+        $this->assertContains($parcel['status'], Contract::ORDER_STATUSES);
+        // Pas d'identifiant interne : le colis se désigne par son code de suivi (reuse_tracking_code)
+        $this->assertArrayNotHasKey('id', $parcel);
+
+        $wrong = Contract::example('returning-parcel-list');
+        unset($wrong['data'][0]['tracking_code']);
+        $this->assertNotSame([], Contract::validate('returning-parcel-list', $wrong));
     }
 
     public function test_a_change_is_previewed_then_waits_for_the_company(): void
