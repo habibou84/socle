@@ -1,5 +1,19 @@
 # Journal des versions
 
+## 1.22.0
+- Réglages du marchand chez l'entreprise, depuis son application :
+  - lieu de ramassage par défaut : `GET /api/public/v1/pickup-location` et `PUT /pickup-location` (portée
+    `orders:write` ; `address`, `landmark`, et la position `lat`, `lng`, `accuracy`), schéma `pickup-location`. La
+    zone de ramassage (dont dépendent les prix) ne change que vers `detected_zone`, la zone trouvée à la position
+    envoyée, en renvoyant son identifiant dans `zone_id` ;
+  - étiquettes de plusieurs courses : `POST /labels` (portée `orders:read` ; `tracking_codes`, 100 au plus), schéma
+    `label-batch` : `url` d'une page à imprimer (lien signé, 7 jours au moins), `count`, et `missing` (codes
+    inconnus ou sans étiquette : annulée, refusée, réaffectée) ;
+  - rythme du point envoyé au marchand : `GET /report-schedule` et `PUT /report-schedule` (portée `orders:write` ;
+    `reports.daily` et `reports.weekly` avec `active`, `send_time` « HH:MM », `weekday` 1 = lundi ; `phone`), schéma
+    `report-schedule`.
+  Exemples `pickup-location`, `label-batch`, `report-schedule`. Ajouts seulement : rien ne change pour la version 1.21.
+
 ## 1.21.0
 - Statistiques de livraison du marchand chez l'entreprise :
   - `GET /api/public/v1/reports/summary` (existait sans schéma) : schéma `report-summary` (volumes par état, montants

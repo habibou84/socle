@@ -1,0 +1,15 @@
+{
+  "$schema": "pickup-location",
+  "data": {
+    "address": "Rue des jardins, immeuble Awa",
+    "landmark": "Face à la pharmacie",
+    "lat": 5.3599,
+    "lng": -3.9873,
+    "located_at": "{{now}}",
+    "zone": {
+      "id": 12,
+      "name": "Cocody › Angré"
+    },
+    "detected_zone": null
+  }
+}

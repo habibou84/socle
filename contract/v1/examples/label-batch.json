@@ -1,0 +1,11 @@
+{
+  "$schema": "label-batch",
+  "data": {
+    "url": "https://rapide.jibiat.com/etiquettes-partagees/481.482.485/1798761600/3f6c1a",
+    "count": 3,
+    "missing": [
+      "LV-INCONNU"
+    ],
+    "expires_at": "{{now}}"
+  }
+}

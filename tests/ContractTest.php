@@ -25,7 +25,7 @@ class ContractTest extends TestCase
 
     public function test_every_schema_is_valid_json(): void
     {
-        $this->assertCount(42, Contract::schemas());
+        $this->assertCount(45, Contract::schemas());
         foreach (Contract::schemas() as $name) {
             $this->assertIsArray(Contract::schema($name), $name);
         }
@@ -217,6 +217,18 @@ class ContractTest extends TestCase
         $empty['data'] = ['delivered' => 0, 'first_attempt_rate' => null, 'same_day_rate' => null, 'failure_reasons' => [], 'zones' => [],
             'delays' => ['to_pickup' => null, 'pickup_to_delivery' => null, 'total' => null]] + $empty['data'];
         $this->assertSame([], Contract::validate('report-deliveries', $empty));
+    }
+
+    public function test_the_merchant_settings_at_the_company_are_described(): void
+    {
+        // Lieu de ramassage : la zone change seulement vers celle trouvée à la position (detected_zone)
+        $this->assertNull(Contract::example('pickup-location')['data']['detected_zone']);
+        $batch = Contract::example('label-batch')['data'];
+        $this->assertSame(3, $batch['count']);
+        $this->assertStringContainsString('/etiquettes-partagees/', $batch['url']);
+        // Aucune course imprimable : pas de lien
+        $this->assertSame([], Contract::validate('label-batch', ['data' => ['url' => null, 'count' => 0, 'missing' => ['LV-1']]]));
+        $this->assertSame(['daily', 'weekly'], array_keys(Contract::example('report-schedule')['data']['reports']));
     }
 
     public function test_a_change_is_previewed_then_waits_for_the_company(): void
