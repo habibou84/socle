@@ -1,5 +1,18 @@
 # Journal des versions
 
+## 1.20.0
+- Stock du marchand à l'entrepôt de l'entreprise :
+  - `GET /api/public/v1/products` (portée `stock:read`, existait sans schéma) : schémas `product` et `product-list`
+    (`levels` par entrepôt, `hub_id` `null` = chez le marchand ; `on_hand`, `reserved`, `available`, `is_low`) ;
+  - déclarer un produit à déposer : `POST /products` et `PATCH /products/{id}` (nouvelle portée `stock:write` ;
+    `name`, `sku`, `price`, `weight_kg`, `low_stock_threshold`, `is_active`), schéma `product-response`. Le stock de
+    l'entrepôt reste tenu par l'entreprise : elle enregistre les dépôts et les retraits ;
+  - `GET /stock/movements` (portée `stock:read` ; filtres `product_id`, `hub_id`, `from`, `to`) : schéma
+    `stock-movement-list`, `Contract::STOCK_MOVEMENT_TYPES` ;
+  - webhook `stock.low` (existait sans schéma) : schéma `stock-webhook`.
+  Exemples `product-list`, `product-created`, `stock-movement-list`, `webhook-stock-low`. Ajouts seulement : rien ne
+  change pour la version 1.19.
+
 ## 1.19.0
 - Colis en retour réutilisé pour une autre commande du même article (au lieu de revenir à la boutique) :
   - `GET /api/public/v1/returning-parcels` : colis en retour du marchand, pas encore rendus (schéma

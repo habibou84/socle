@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "product.json",
+  "title": "Produit du marchand en stock chez l'entreprise",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "levels",
+    "on_hand",
+    "reserved",
+    "available",
+    "is_low"
+  ],
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "sku": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "price": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "weight_kg": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "low_stock_threshold": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "is_active": {
+      "type": "boolean"
+    },
+    "levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "hub_id",
+          "label",
+          "on_hand",
+          "reserved",
+          "available"
+        ],
+        "properties": {
+          "hub_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "on_hand": {
+            "type": "integer"
+          },
+          "reserved": {
+            "type": "integer"
+          },
+          "available": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "on_hand": {
+      "type": "integer"
+    },
+    "reserved": {
+      "type": "integer"
+    },
+    "available": {
+      "type": "integer"
+    },
+    "is_low": {
+      "type": "boolean"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
