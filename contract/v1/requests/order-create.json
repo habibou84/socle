@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requests/order-create.json",
+  "title": "Création d'une course (POST /orders)",
+  "type": "object",
+  "required": [
+    "recipient_phone"
+  ],
+  "properties": {
+    "merchant_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pickup_hub_id": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "reuse_tracking_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pickup_zone_id": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "pickup_zone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pickup_place": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pickup_address": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pickup_landmark": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pickup_contact_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pickup_phone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pickup_lat": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "pickup_lng": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "recipient_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recipient_phone": {
+      "type": "string"
+    },
+    "recipient_phone2": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delivery_zone_id": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "delivery_zone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delivery_place": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delivery_address": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delivery_landmark": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "shipping_city": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delivery_lat": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "delivery_lng": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "delivery_scheduled_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "delivery_time_slot": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "package_size": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "weight_kg": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "is_fragile": {
+      "type": "boolean"
+    },
+    "is_express": {
+      "type": "boolean"
+    },
+    "notify_merchant": {
+      "type": "boolean"
+    },
+    "merchant_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "items_amount": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "fee_payer": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "merchant",
+        "recipient"
+      ]
+    },
+    "items": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "required": [
+          "quantity"
+        ],
+        "properties": {
+          "product_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "unit_price": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

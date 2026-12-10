@@ -1,0 +1,6 @@
+{
+  "pickup_zone_id": 12,
+  "delivery_zone_id": 14,
+  "is_fragile": false,
+  "weight_kg": 1.5
+}

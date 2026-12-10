@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requests/labels.json",
+  "title": "Étiquettes groupées (POST /labels)",
+  "type": "object",
+  "required": [
+    "tracking_codes"
+  ],
+  "properties": {
+    "tracking_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

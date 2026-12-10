@@ -1,5 +1,16 @@
 # Journal des versions
 
+## 1.23.0
+- Envois du marchand décrits et vérifiés (jusqu'ici seules les réponses et les webhooks l'étaient) :
+  - `contract/v1/requests/` : un schéma strict par route d'écriture de l'API publique (création et modification
+    d'une course, annulation, décision, report, retour, note, notation, devis, webhook, moyens de paiement, produits,
+    compte Jibiat Marchand, lieu de ramassage, rythme du point, étiquettes). Un champ inconnu est une erreur ;
+  - `contract/v1/request-examples/` : un exemple de corps par schéma ;
+  - `Contract::REQUESTS` (route → schéma, `null` sans corps), `Contract::validateRequest($méthode, $chemin, $corps)`,
+    `Contract::requestRoute()`, `Contract::requestSchema()`, `Contract::requestExample()`.
+- Jibiat vérifie que ces schémas décrivent exactement ce que son API valide ; Jibiat Marchand vérifie dans ses tests
+  tout ce qu'il envoie. Aucun changement de l'API : les paramètres de lecture (`GET`) ne sont pas couverts.
+
 ## 1.22.0
 - Réglages du marchand chez l'entreprise, depuis son application :
   - lieu de ramassage par défaut : `GET /api/public/v1/pickup-location` et `PUT /pickup-location` (portée

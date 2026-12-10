@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requests/order-update.json",
+  "title": "Modification d'une course (PATCH /orders/{tracking_code}, POST …/edit-preview)",
+  "type": "object",
+  "properties": {
+    "merchant_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pickup_zone_id": {
+      "type": "integer"
+    },
+    "pickup_address": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pickup_landmark": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pickup_contact_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pickup_phone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pickup_lat": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "pickup_lng": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "recipient_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recipient_phone": {
+      "type": "string"
+    },
+    "recipient_phone2": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delivery_zone_id": {
+      "type": "integer"
+    },
+    "delivery_address": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delivery_landmark": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "shipping_city": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "delivery_lat": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "delivery_lng": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "delivery_scheduled_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "delivery_time_slot": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "package_size": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "weight_kg": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "is_fragile": {
+      "type": "boolean"
+    },
+    "is_express": {
+      "type": "boolean"
+    },
+    "merchant_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "items_amount": {
+      "type": "integer"
+    },
+    "fee_payer": {
+      "type": "string",
+      "enum": [
+        "merchant",
+        "recipient"
+      ]
+    },
+    "notify_courier": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

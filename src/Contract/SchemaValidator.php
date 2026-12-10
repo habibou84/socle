@@ -60,6 +60,12 @@ final class SchemaValidator
                     array_push($errors, ...$this->validate($value[$key], $sub, "{$path}.{$key}"));
                 }
             }
+            // Schémas des envois : tout champ hors du schéma est une erreur (faute de frappe, champ ignoré en silence)
+            if (($schema['additionalProperties'] ?? true) === false) {
+                foreach (array_diff(array_keys($value), array_keys($schema['properties'] ?? [])) as $key) {
+                    $errors[] = "{$path}.{$key} : champ inconnu du contrat";
+                }
+            }
         }
         if (is_array($value) && array_is_list($value) && isset($schema['items'])) {
             foreach ($value as $i => $item) {

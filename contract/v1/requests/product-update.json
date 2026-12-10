@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requests/product-update.json",
+  "title": "Produit modifié (PATCH /products/{product})",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "sku": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "price": {
+      "type": "integer"
+    },
+    "weight_kg": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "low_stock_threshold": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "is_active": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}
