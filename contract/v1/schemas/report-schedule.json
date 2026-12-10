@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "report-schedule.json",
+  "title": "Rythme du point envoyé au marchand (GET et PUT /report-schedule)",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "phone",
+        "reports"
+      ],
+      "properties": {
+        "phone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reports": {
+          "type": "object",
+          "required": [
+            "daily",
+            "weekly"
+          ],
+          "properties": {
+            "daily": {
+              "type": "object",
+              "required": [
+                "label",
+                "active",
+                "send_time"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "send_time": {
+                  "type": "string"
+                },
+                "weekday": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "weekly": {
+              "type": "object",
+              "required": [
+                "label",
+                "active",
+                "send_time"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "send_time": {
+                  "type": "string"
+                },
+                "weekday": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

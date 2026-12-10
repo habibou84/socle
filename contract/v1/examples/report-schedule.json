@@ -1,0 +1,20 @@
+{
+  "$schema": "report-schedule",
+  "data": {
+    "phone": "+2250709980885",
+    "reports": {
+      "daily": {
+        "label": "Chaque jour",
+        "active": true,
+        "send_time": "19:00",
+        "weekday": 1
+      },
+      "weekly": {
+        "label": "Chaque semaine",
+        "active": false,
+        "send_time": "09:00",
+        "weekday": 1
+      }
+    }
+  }
+}
