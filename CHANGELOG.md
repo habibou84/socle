@@ -1,5 +1,15 @@
 # Journal des versions
 
+## 1.19.0
+- Colis en retour réutilisé pour une autre commande du même article (au lieu de revenir à la boutique) :
+  - `GET /api/public/v1/returning-parcels` : colis en retour du marchand, pas encore rendus (schéma
+    `returning-parcel-list`). Filtre facultatif par article : `items[][label]` et `description` ; sans filtre, tous ;
+  - `POST /api/public/v1/orders` accepte `reuse_tracking_code` (code de suivi d'un colis en retour) : la nouvelle
+    course part avec ce colis, sans ramassage (`status` `picked_up` ou `at_hub`, `reassigned_from`), et la course
+    d'origine se termine `reassigned` (`reassigned_to`, webhook `order.status_changed`), sans frais de retour. Un
+    colis qui n'est plus en retour est refusé (422) et rien n'est créé.
+  Exemple `returning-parcel-list`. Ajouts seulement : rien ne change pour la version 1.18.
+
 ## 1.18.0
 - Modification d'une course par l'e-commerçant :
   - aperçu avant d'enregistrer : `POST /api/public/v1/orders/{code}/edit-preview` (mêmes champs que `PATCH`), schéma
