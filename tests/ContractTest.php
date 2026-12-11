@@ -25,7 +25,7 @@ class ContractTest extends TestCase
 
     public function test_every_schema_is_valid_json(): void
     {
-        $this->assertCount(45, Contract::schemas());
+        $this->assertCount(48, Contract::schemas());
         foreach (Contract::schemas() as $name) {
             $this->assertIsArray(Contract::schema($name), $name);
         }
@@ -316,6 +316,31 @@ class ContractTest extends TestCase
         $this->assertNull($quotes[1]['total']);
     }
 
+    public function test_tariffs_say_whether_they_are_defined_and_whether_the_company_picks_up(): void
+    {
+        $tariffs = Contract::example('tariffs')['data'];
+        $this->assertTrue($tariffs['defined']);
+        $this->assertTrue($tariffs['pickup']['covered']);
+        $this->assertIsInt($tariffs['lines'][0]['price']);
+        $this->assertNull($tariffs['lines'][2]['price']);
+
+        $this->assertFalse(Contract::example('tariffs-undefined')['data']['defined']);
+        $this->assertFalse(Contract::example('tariffs-no-pickup')['data']['pickup']['covered']);
+
+        // Devis de l'annuaire : l'entreprise qui ne ramasse pas au point de départ ne peut pas être choisie
+        $refused = Contract::example('directory-quotes')['data'][2];
+        $this->assertFalse($refused['pickup_covered']);
+        $this->assertFalse($refused['covered']);
+
+        // Un devis d'avant 1.24, sans pickup_covered, reste valable
+        $old = Contract::example('directory-quotes');
+        unset($old['data'][0]['pickup_covered']);
+        $this->assertSame([], Contract::validate('directory-quotes', $old));
+
+        $this->assertSame([], Contract::validateRequest('POST', '/quotes', ['pickup_place' => 'abidjan-cocody-angre', 'delivery_place' => 'abidjan-yopougon']));
+        $this->assertNotSame([], Contract::validate('tariff-request', ['client_id' => 'jibiat-marchand']));
+    }
+
     public function test_a_return_handover_lists_its_parcels_and_a_known_status(): void
     {
         $this->assertSame(Contract::RETURN_HANDOVER_STATUSES, Contract::schema('return-handover')['properties']['status']['enum']);
@@ -336,7 +361,7 @@ class ContractTest extends TestCase
 
     public function test_every_write_route_has_a_strict_request_schema_and_an_example(): void
     {
-        $this->assertSame('1.23', Contract::VERSION);
+        $this->assertSame('1.24', Contract::VERSION);
         $names = array_values(array_unique(array_filter(Contract::REQUESTS)));
         sort($names);
         $this->assertSame(Contract::requests(), $names);

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tariff-request.json",
+  "title": "Demande de tarifs d'une boutique à une entreprise (POST {url}/api/public/connect/direct/tariff-requests, signée)",
+  "type": "object",
+  "required": [
+    "client_id",
+    "store",
+    "phone"
+  ],
+  "properties": {
+    "client_id": {
+      "type": "string"
+    },
+    "store": {
+      "type": "object",
+      "required": [
+        "reference",
+        "name"
+      ],
+      "properties": {
+        "reference": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "city": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "phone": {
+      "type": "string"
+    },
+    "pickup_place": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "message": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

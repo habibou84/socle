@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tariffs.json",
+  "title": "Tarifs d'une entreprise depuis un point de départ (GET https://jibiat.com/api/public/directory/{slug}/tariffs et GET /tariffs)",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "defined",
+        "pickup",
+        "lines"
+      ],
+      "properties": {
+        "defined": {
+          "type": "boolean"
+        },
+        "pickup": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "place",
+            "zone",
+            "covered"
+          ],
+          "properties": {
+            "place": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "zone": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "covered": {
+              "type": "boolean"
+            },
+            "message": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "zone",
+              "price"
+            ],
+            "properties": {
+              "zone": {
+                "type": "string"
+              },
+              "place": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "price": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "is_shipping": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

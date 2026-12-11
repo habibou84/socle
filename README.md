@@ -276,6 +276,27 @@ même `request_id` est ignorée.
 Exemples : `directory-quotes`, `connect-direct-request`, `connect-direct-connected`, `connect-direct-pending`,
 `connect-direct-confirmation`, `connect-decision-connected`, `connect-decision-declined`. L'annuaire porte `direct`.
 
+### Tarifs selon le point de départ et demande de tarifs (1.24)
+
+Le marchand choisit son **point de départ** (une de ses adresses de ramassage, rattachée à un lieu de la liste
+commune) et voit les prix de l'entreprise depuis ce lieu, avant comme après la connexion :
+
+- avant : `GET https://jibiat.com/api/public/directory/{slug}/tariffs?pickup_place=…` (sans clé), grille par défaut ;
+- après : `GET /api/public/v1/tariffs?pickup_place=…` (clé du marchand), ses propres prix.
+
+Réponse `tariffs` : `defined` à `false` quand l'entreprise n'a encore défini aucun tarif (Jibiat Marchand affiche
+« Tarifs non définis » et propose de les demander) ; `pickup.covered` à `false` quand elle ne ramasse pas au point de
+départ (`lines` vide, `pickup.message` dit pourquoi) ; sinon une ligne par destination, `price` à `null` pour un
+trajet sans prix. Sans `pickup_place` sur l'annuaire : `pickup` à `null` et `lines` vide, seul `defined` compte.
+
+**Demander les tarifs** : `POST {url}/api/public/connect/direct/tariff-requests` (signature de la connexion directe),
+corps `tariff-request`. L'entreprise est prévenue (cloche et notification) ; une même boutique ne la relance pas plus
+d'une fois par jour. Jibiat Marchand relit ensuite `tariffs` pour prévenir le marchand quand les prix sont définis.
+
+**Point de départ d'une course** : `pickup_place` dans `POST /orders` (depuis 1.7) et `POST /quotes` (1.24). Une
+entreprise qui ne ramasse pas là répond `422` sur `pickup_place` ; dans les devis de l'annuaire, `pickup_covered` est
+à `false` et l'entreprise ne peut pas être choisie.
+
 **Règle de version** (`Contract::VERSION`) :
 
 - *Ajouter* un champ, un statut, un événement ou un exemple : version 1.x suivante. Jibiat Marchand doit d'abord

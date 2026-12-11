@@ -7,7 +7,8 @@
       "total": 1500,
       "zone": "Cocody Angré",
       "earliest_date": "{{today}}",
-      "message": null
+      "message": null,
+      "pickup_covered": true
     },
     {
       "slug": "awa-coursier",
@@ -15,7 +16,17 @@
       "total": null,
       "zone": null,
       "earliest_date": null,
-      "message": "Ne livre pas ce lieu."
+      "message": "Ne livre pas ce lieu.",
+      "pickup_covered": null
+    },
+    {
+      "slug": "maraba",
+      "covered": false,
+      "total": null,
+      "zone": "Cocody › Angré",
+      "earliest_date": null,
+      "message": "Ne ramasse pas à Bingerville.",
+      "pickup_covered": false
     }
   ]
 }

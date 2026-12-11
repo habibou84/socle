@@ -1,0 +1,13 @@
+{
+  "$schema": "tariffs",
+  "data": {
+    "defined": true,
+    "pickup": {
+      "place": "abidjan-bingerville",
+      "zone": null,
+      "covered": false,
+      "message": "Ne ramasse pas à Bingerville."
+    },
+    "lines": []
+  }
+}

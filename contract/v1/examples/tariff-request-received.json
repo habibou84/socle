@@ -1,0 +1,7 @@
+{
+  "$schema": "tariff-request-received",
+  "data": {
+    "received": true,
+    "message": "Demande transmise à Rapide Livraison."
+  }
+}
