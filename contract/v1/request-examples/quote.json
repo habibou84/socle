@@ -2,5 +2,6 @@
   "pickup_zone_id": 12,
   "delivery_zone_id": 14,
   "is_fragile": false,
-  "weight_kg": 1.5
+  "weight_kg": 1.5,
+  "pickup_place": "abidjan-cocody-angre"
 }

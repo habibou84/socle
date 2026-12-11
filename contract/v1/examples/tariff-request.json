@@ -1,0 +1,12 @@
+{
+  "$schema": "tariff-request",
+  "client_id": "jibiat-marchand",
+  "store": {
+    "reference": "345",
+    "name": "Awa Mode",
+    "city": "Abidjan"
+  },
+  "phone": "+2250708091011",
+  "pickup_place": "abidjan-cocody-angre",
+  "message": null
+}

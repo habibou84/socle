@@ -1,5 +1,26 @@
 # Journal des versions
 
+## 1.24.0
+- Tarifs d'une entreprise selon le point de départ, lisibles avant même la connexion :
+  - `GET https://jibiat.com/api/public/directory/{slug}/tariffs?pickup_place=…` (sans clé) : grille par défaut de
+    l'entreprise, celle d'un nouveau marchand ;
+  - `GET /api/public/v1/tariffs?pickup_place=…` (clé du marchand) : ses prix à lui (grille négociée, réduction
+    Premium). Sans `pickup_place`, son lieu de ramassage habituel ;
+  - schéma `tariffs` : `defined` (l'entreprise a-t-elle défini des tarifs), `pickup` (`place`, `zone`, `covered` :
+    ramasse-t-elle à ce point de départ, `message`), `lines` (`zone`, `place`, `price` ou `null` quand le prix de ce
+    trajet n'est pas défini, `is_shipping`). Une commune dont tous les quartiers ont le même prix tient en une ligne.
+    Exemples `tariffs`, `tariffs-undefined`, `tariffs-no-pickup`.
+- Demande de tarifs d'une boutique à une entreprise qui n'en a pas défini :
+  `POST {url}/api/public/connect/direct/tariff-requests`, signée comme la connexion directe ; corps `tariff-request`
+  (`client_id`, `store`, `phone`, `pickup_place`, `message`), réponse `tariff-request-received`.
+- Point de départ dans les devis :
+  - `POST /quotes` accepte `pickup_place` et `delivery_place` (codes de la liste commune), comme `POST /orders` ;
+    `422` sur `pickup_place` quand l'entreprise ne ramasse pas là ;
+  - devis de l'annuaire (`directory-quotes`) : `pickup_covered` (`true`, `false`, ou `null` sans point de départ).
+    Quand l'entreprise ne ramasse pas au point de départ : `covered` et `pickup_covered` à `false`, `total` à `null`,
+    `message` dit pourquoi. Jusqu'ici le prix était alors calculé comme si le colis partait du lieu de livraison.
+  Ajouts seulement : rien ne change pour la version 1.23.
+
 ## 1.23.0
 - Envois du marchand décrits et vérifiés (jusqu'ici seules les réponses et les webhooks l'étaient) :
   - `contract/v1/requests/` : un schéma strict par route d'écriture de l'API publique (création et modification

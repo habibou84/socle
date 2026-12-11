@@ -10,9 +10,21 @@
         "null"
       ]
     },
+    "pickup_place": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "delivery_zone_id": {
       "type": [
         "integer",
+        "null"
+      ]
+    },
+    "delivery_place": {
+      "type": [
+        "string",
         "null"
       ]
     },

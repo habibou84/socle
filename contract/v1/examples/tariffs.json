@@ -1,0 +1,32 @@
+{
+  "$schema": "tariffs",
+  "data": {
+    "defined": true,
+    "pickup": {
+      "place": "abidjan-cocody-angre",
+      "zone": "Cocody › Angré",
+      "covered": true,
+      "message": null
+    },
+    "lines": [
+      {
+        "zone": "Cocody",
+        "place": "abidjan-cocody",
+        "price": 1000,
+        "is_shipping": false
+      },
+      {
+        "zone": "Yopougon",
+        "place": "abidjan-yopougon",
+        "price": 2000,
+        "is_shipping": false
+      },
+      {
+        "zone": "Bingerville",
+        "place": "abidjan-bingerville",
+        "price": null,
+        "is_shipping": false
+      }
+    ]
+  }
+}
