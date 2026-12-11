@@ -94,6 +94,9 @@
       "type": "string",
       "format": "date-time"
     },
+    "invited": {
+      "type": "boolean"
+    },
     "waiting_orders": {
       "type": "integer"
     },

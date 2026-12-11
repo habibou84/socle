@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "referral-terms.json",
+  "title": "Conditions du parrainage par les entreprises de livraison (GET {Jibiat Marchand}/api/partners/v1/referral-terms)",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "rate",
+        "months",
+        "bonus_days"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "months": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bonus_days": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

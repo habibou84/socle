@@ -1,0 +1,9 @@
+{
+  "$schema": "referral-terms",
+  "data": {
+    "enabled": true,
+    "rate": 0.2,
+    "months": 12,
+    "bonus_days": 30
+  }
+}

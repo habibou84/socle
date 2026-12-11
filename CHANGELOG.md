@@ -1,5 +1,23 @@
 # Journal des versions
 
+## 1.25.0
+- Invitation d'un e-commerçant par une entreprise (lien `…/creer-ma-boutique?partenaire={slug}`) : l'entreprise est
+  connectée dès l'inscription, sans validation ni confirmation.
+  - `connect-direct-request` : `invited` (booléen, facultatif). À `true`, la boutique s'est inscrite avec le lien de
+    cette entreprise : le compte est ouvert tout de suite même avec les inscriptions sur demande, et un téléphone déjà
+    client est rattaché sans confirmation sur WhatsApp (réponse `connected` avec la clé). Restent refusés : le numéro
+    d'un membre de l'équipe, et un compte que l'entreprise a suspendu. Exemple `connect-direct-request-invited`.
+  - `GET https://jibiat.com/api/public/directory/{slug}` (sans clé), schéma `directory-company` : fiche courte de
+    toute entreprise active, dans l'annuaire ou non (`slug`, `name`, `url`, `connect_url`, `logo_url`, `phone`,
+    `direct`, `listed`). Le lien d'invitation ne dépend plus de l'annuaire. `404` pour une entreprise inconnue ou
+    arrêtée.
+- Conditions du parrainage, décidées dans la console de Jibiat Marchand et lues par Jibiat :
+  `GET {Jibiat Marchand}/api/partners/v1/referral-terms` (sans clé ni signature), schéma `referral-terms` : `enabled`
+  (une part de l'abonnement est-elle versée aux entreprises), `rate` (0 à 1, `0` quand `enabled` est faux), `months`,
+  `bonus_days` (jours d'essai en plus pour l'e-commerçant invité). Exemples `referral-terms`, `referral-terms-off`.
+  Quand la part est coupée, `merchant-app` porte `commission.rate` à `0` ; les parts déjà gagnées restent dues.
+  Ajouts seulement : rien ne change pour la version 1.24.
+
 ## 1.24.0
 - Tarifs d'une entreprise selon le point de départ, lisibles avant même la connexion :
   - `GET https://jibiat.com/api/public/directory/{slug}/tariffs?pickup_place=…` (sans clé) : grille par défaut de

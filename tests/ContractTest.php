@@ -25,7 +25,7 @@ class ContractTest extends TestCase
 
     public function test_every_schema_is_valid_json(): void
     {
-        $this->assertCount(48, Contract::schemas());
+        $this->assertCount(50, Contract::schemas());
         foreach (Contract::schemas() as $name) {
             $this->assertIsArray(Contract::schema($name), $name);
         }
@@ -316,6 +316,26 @@ class ContractTest extends TestCase
         $this->assertNull($quotes[1]['total']);
     }
 
+    public function test_an_invited_store_is_connected_without_the_directory(): void
+    {
+        $invited = Contract::example('connect-direct-request-invited');
+        $this->assertTrue($invited['invited']);
+        $this->assertSame([], Contract::validate('connect-direct-request', $invited));
+        // Une demande d'avant 1.25, sans « invited », reste valable
+        $this->assertArrayNotHasKey('invited', Contract::example('connect-direct-request'));
+        $invited['invited'] = 'oui';
+        $this->assertNotSame([], Contract::validate('connect-direct-request', $invited));
+
+        $company = Contract::example('directory-company')['data'];
+        $this->assertFalse($company['listed']);
+        $this->assertTrue($company['direct']);
+
+        $this->assertTrue(Contract::example('referral-terms')['data']['enabled']);
+        $off = Contract::example('referral-terms-off')['data'];
+        $this->assertFalse($off['enabled']);
+        $this->assertSame(0, $off['rate']);
+    }
+
     public function test_tariffs_say_whether_they_are_defined_and_whether_the_company_picks_up(): void
     {
         $tariffs = Contract::example('tariffs')['data'];
@@ -361,7 +381,7 @@ class ContractTest extends TestCase
 
     public function test_every_write_route_has_a_strict_request_schema_and_an_example(): void
     {
-        $this->assertSame('1.24', Contract::VERSION);
+        $this->assertSame('1.25', Contract::VERSION);
         $names = array_values(array_unique(array_filter(Contract::REQUESTS)));
         sort($names);
         $this->assertSame(Contract::requests(), $names);

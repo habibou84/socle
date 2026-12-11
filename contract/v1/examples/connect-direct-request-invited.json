@@ -1,0 +1,27 @@
+{
+  "$schema": "connect-direct-request",
+  "client_id": "jibiat-marchand",
+  "request_id": "3c8e1f47-6a2b-4d90-b5e1-7f4a9c2d8e31",
+  "store": {
+    "reference": "345",
+    "name": "Awa Mode",
+    "url": "https://awa-mode.jibiat-marchand.com",
+    "city": "Abidjan"
+  },
+  "owner": {
+    "name": "Awa Koné",
+    "phone": "+2250708091011",
+    "phone_verified_at": "{{now}}",
+    "email": null
+  },
+  "pickup": {
+    "place": "abidjan-cocody-angre",
+    "address": "Angré 8e tranche, près de la pharmacie"
+  },
+  "consent_at": "{{now}}",
+  "invited": true,
+  "waiting_orders": 0,
+  "decide_before": null,
+  "activity": null,
+  "message": null
+}

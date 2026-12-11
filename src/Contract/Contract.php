@@ -14,7 +14,7 @@ use InvalidArgumentException;
  */
 final class Contract
 {
-    public const VERSION = '1.24';
+    public const VERSION = '1.25';
 
     /** Statuts d'une course (champ « status ») */
     public const ORDER_STATUSES = [
