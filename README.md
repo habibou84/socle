@@ -276,6 +276,23 @@ même `request_id` est ignorée.
 Exemples : `directory-quotes`, `connect-direct-request`, `connect-direct-connected`, `connect-direct-pending`,
 `connect-direct-confirmation`, `connect-decision-connected`, `connect-decision-declined`. L'annuaire porte `direct`.
 
+### Invitation par une entreprise et conditions du parrainage (1.25)
+
+Une entreprise invite ses e-commerçants avec son lien `{Jibiat Marchand}/creer-ma-boutique?partenaire={slug}`.
+
+- **Fiche de l'entreprise** : `GET https://jibiat.com/api/public/directory/{slug}` (sans clé), réponse
+  `directory-company`. Elle existe pour toute entreprise active, même absente de l'annuaire (`listed` à `false`) :
+  l'invitation ne dépend pas de l'annuaire.
+- **Connexion dès l'inscription** : la boutique créée, Jibiat Marchand envoie la connexion directe avec `invited` à
+  `true`. Jibiat ouvre le compte tout de suite, quel que soit le réglage des inscriptions, et rattache sans
+  confirmation un téléphone déjà client : réponse `connected` avec la clé. Seuls refus : le numéro d'un membre de
+  l'équipe, un compte suspendu par l'entreprise.
+- **Conditions du parrainage** : `GET {Jibiat Marchand}/api/partners/v1/referral-terms` (sans clé ni signature),
+  réponse `referral-terms`. `enabled` à `false` : aucune part de l'abonnement n'est versée, Jibiat n'en parle plus
+  à l'entreprise ; le mois d'essai en plus (`bonus_days`) reste.
+
+Exemples : `connect-direct-request-invited`, `directory-company`, `referral-terms`, `referral-terms-off`.
+
 ### Tarifs selon le point de départ et demande de tarifs (1.24)
 
 Le marchand choisit son **point de départ** (une de ses adresses de ramassage, rattachée à un lieu de la liste

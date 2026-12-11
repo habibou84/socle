@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "directory-company.json",
+  "title": "Fiche courte d'une entreprise active, dans l'annuaire ou non (GET https://jibiat.com/api/public/directory/{slug})",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "slug",
+        "name",
+        "url",
+        "connect_url",
+        "direct",
+        "listed"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "connect_url": {
+          "type": "string"
+        },
+        "logo_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "phone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "direct": {
+          "type": "boolean"
+        },
+        "listed": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

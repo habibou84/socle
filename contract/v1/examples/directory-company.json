@@ -1,0 +1,13 @@
+{
+  "$schema": "directory-company",
+  "data": {
+    "slug": "nouvelle",
+    "name": "Nouvelle Livraison",
+    "url": "https://nouvelle.jibiat.com",
+    "connect_url": "https://nouvelle.jibiat.com/marchand/connecter",
+    "logo_url": null,
+    "phone": "+2250700000000",
+    "direct": true,
+    "listed": false
+  }
+}
