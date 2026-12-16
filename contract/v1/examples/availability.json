@@ -1,0 +1,25 @@
+{
+  "$schema": "availability-response",
+  "data": {
+    "live": true,
+    "level": "return_trip",
+    "message": "Un livreur finit sa tournée à Cocody et rentre vers Yopougon : livraison possible aujourd'hui.",
+    "pickup_zone": "Cocody Angré",
+    "couriers_free": 0,
+    "couriers_soon": 2,
+    "pickup_eta_minutes": 40,
+    "cutoff_time": "17:00",
+    "return_trips": [
+      {
+        "ends_in": "Cocody",
+        "heads_to": [
+          "Adjamé",
+          "Yopougon"
+        ],
+        "in_progress": true,
+        "covers_delivery": true
+      }
+    ],
+    "as_of": "{{now}}"
+  }
+}

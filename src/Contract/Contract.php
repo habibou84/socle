@@ -14,7 +14,7 @@ use InvalidArgumentException;
  */
 final class Contract
 {
-    public const VERSION = '1.25';
+    public const VERSION = '1.26';
 
     /** Statuts d'une course (champ « status ») */
     public const ORDER_STATUSES = [
@@ -24,7 +24,7 @@ final class Contract
     ];
 
     /** Événements envoyés par webhook (en-tête X-Webhook-Event, champ « event ») */
-    public const WEBHOOK_EVENTS = ['order.created', 'order.status_changed', 'order.incident', 'order.updated', 'payout.paid', 'stock.low', 'return_handover.updated'];
+    public const WEBHOOK_EVENTS = ['order.created', 'order.status_changed', 'order.incident', 'order.updated', 'payout.paid', 'stock.low', 'return_handover.updated', 'availability.changed'];
 
     /** Événements qui portent une course dans data.order */
     public const ORDER_EVENTS = ['order.created', 'order.status_changed', 'order.incident', 'order.updated'];
@@ -181,6 +181,23 @@ final class Contract
         'adjustment' => 'Ajustement',
         'payout' => 'Reversement',
     ];
+
+    /**
+     * Disponibilité en direct d'une entreprise (champ « level » de availability, depuis 1.26), du meilleur au moins
+     * bon : livreurs libres près du point de ramassage, livreur sur le chemin retour qui passe par la destination,
+     * livreurs bientôt libres, tous occupés, journée fermée ou personne en service. Libellés courts pour une pastille ;
+     * la phrase à montrer est dans « message ». Un niveau inconnu ne doit rien casser : l'ignorer.
+     */
+    public const AVAILABILITY_LEVELS = [
+        'available' => 'Livreurs disponibles',
+        'return_trip' => 'Livreur sur le chemin retour',
+        'soon' => 'Bientôt disponible',
+        'busy' => 'Livreurs occupés',
+        'closed' => 'Fermé',
+    ];
+
+    /** Une disponibilité vaut ce temps-là au plus (secondes) : au-delà, la redemander */
+    public const AVAILABILITY_MAX_AGE_SECONDS = 60;
 
     /**
      * Envois du marchand à l'API publique (contrat 1.23) : schéma du corps de chaque route d'écriture, dans

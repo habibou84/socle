@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "availability-response.json",
+  "title": "Disponibilité en direct de l'entreprise (GET /availability?pickup_place=…&delivery_place=…)",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "$ref": "availability.json"
+    }
+  }
+}

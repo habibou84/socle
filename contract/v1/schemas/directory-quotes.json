@@ -53,6 +53,10 @@
               "boolean",
               "null"
             ]
+          },
+          "availability": {
+            "$ref": "availability.json",
+            "description": "Depuis 1.26 ; absent pour une entreprise qui ne ramasse pas au point de départ"
           }
         }
       }

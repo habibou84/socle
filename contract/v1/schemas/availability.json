@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "availability.json",
+  "title": "Disponibilité en direct d'une entreprise pour un point de ramassage (et une destination quand elle est connue), sans nom, téléphone ni position de livreur",
+  "type": "object",
+  "required": [
+    "live",
+    "level",
+    "message",
+    "return_trips",
+    "as_of"
+  ],
+  "properties": {
+    "live": {
+      "type": "boolean",
+      "description": "L'entreprise partage sa disponibilité en direct (module de la formule Pro). À false, rien d'autre n'est donné : ne rien afficher, surtout pas « indisponible »."
+    },
+    "level": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "available",
+        "return_trip",
+        "soon",
+        "busy",
+        "closed",
+        null
+      ],
+      "description": "Du meilleur au moins bon (Contract::AVAILABILITY_LEVELS). Un niveau inconnu ne doit rien casser : l'ignorer."
+    },
+    "message": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Phrase à montrer au marchand, déjà rédigée par l'entreprise."
+    },
+    "pickup_zone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "couriers_free": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Livreurs en service sans course, près du point de ramassage."
+    },
+    "couriers_soon": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Livreurs près du point de ramassage à qui il reste une ou deux courses."
+    },
+    "pickup_eta_minutes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Délai estimé avant l'arrivée d'un livreur au point de ramassage."
+    },
+    "cutoff_time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Heure limite du jour (HH:MM) pour une livraison aujourd'hui ; null sans heure limite."
+    },
+    "return_trips": {
+      "type": "array",
+      "description": "Livreurs sur le chemin retour qui finissent leur tournée dans la zone du point de ramassage. Vide quand il n'y en a pas, ou quand le chemin retour est coupé chez l'entreprise.",
+      "items": {
+        "type": "object",
+        "required": [
+          "ends_in",
+          "heads_to",
+          "in_progress",
+          "covers_delivery"
+        ],
+        "properties": {
+          "ends_in": {
+            "type": "string",
+            "description": "Zone où il finit sa tournée"
+          },
+          "heads_to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ses communes retour, dans l'ordre du trajet"
+          },
+          "in_progress": {
+            "type": "boolean",
+            "description": "true : il est déjà en phase retour ; false : il le sera plus tard dans la journée"
+          },
+          "covers_delivery": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "La destination demandée est sur son chemin (livraison possible aujourd'hui) ; null sans destination"
+          }
+        }
+      }
+    },
+    "as_of": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Moment du calcul ; null quand live est false"
+    }
+  }
+}

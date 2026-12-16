@@ -1,5 +1,23 @@
 # Journal des versions
 
+## 1.26.0
+- Disponibilité en direct des livreurs d'une entreprise, pour un point de ramassage et une destination : objet
+  `availability` (`live`, `level`, `message`, `pickup_zone`, `couriers_free`, `couriers_soon`, `pickup_eta_minutes`,
+  `cutoff_time`, `return_trips`, `as_of`). Compteurs et zones seulement : aucun nom, téléphone ni position de livreur.
+  - `Contract::AVAILABILITY_LEVELS` : `available`, `return_trip`, `soon`, `busy`, `closed` ;
+    `Contract::AVAILABILITY_MAX_AGE_SECONDS` (60).
+  - Chemin retour : `return_trips[]` (`ends_in`, `heads_to`, `in_progress`, `covers_delivery`) ; niveau
+    `return_trip` quand un livreur en phase retour passe par la destination.
+  - `live` à `false` pour une entreprise qui ne partage pas (module des formules Pro de Jibiat) : rien d'autre.
+- Où : `data.availability` du devis (`POST /quotes`, facultatif) ; `GET /api/public/v1/availability?pickup_place=…&
+  delivery_place=…` (schéma `availability-response`) ; `availability` de chaque devis de l'annuaire
+  (`directory-quotes`, facultatif) ; `GET https://jibiat.com/api/public/directory/availability` (sans clé, schéma
+  `directory-availability`).
+- Webhook `availability.changed` (schéma `availability-webhook`) : le niveau du lieu de ramassage habituel du marchand
+  a changé ; ajouté à `Contract::WEBHOOK_EVENTS` et à `me.webhook_events`.
+  Ajouts seulement : rien ne change pour la version 1.25. Jibiat Marchand doit être prêt (ignorer l'événement et un
+  niveau inconnu) avant que Jibiat envoie le webhook.
+
 ## 1.25.0
 - Invitation d'un e-commerçant par une entreprise (lien `…/creer-ma-boutique?partenaire={slug}`) : l'entreprise est
   connectée dès l'inscription, sans validation ni confirmation.

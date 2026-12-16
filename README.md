@@ -44,7 +44,8 @@ Configuration (`config/services.php` de l'application) :
   `webhook-created`, `error`, `directory`, `directory-quotes`, `connect-token`, `connect-direct-request`, `connect-direct`,
   `connect-decision`, `merchant-app`, `premium-card-request`, `premium-card`, `premium-card-list`, `return-handover`,
   `return-handover-list`, `return-handover-response`, `return-handover-webhook`, `payment-method`, `payment-method-list`,
-  `payment-method-response`, `balance`, `balance-entries`, `order-edit-preview`, `returning-parcel-list`, `product`, `product-list`, `product-response`, `stock-movement-list`, `stock-webhook`, `report-summary`, `report-deliveries`, `pickup-location`, `label-batch`, `report-schedule`). La course porte `ratings` depuis la 1.3, `label_url` depuis la 1.5, `cancellation` depuis la 1.9, `reschedule` depuis la 1.10, `return_cause` depuis la 1.11, `reassigned_to` et `reassigned_from` depuis la 1.15, `delivery.is_shipping` et `delivery.shipping` depuis la 1.17, `pending_change` depuis la 1.18. Seuls les champs réellement lus sont obligatoires ; les champs en plus sont permis.
+  `payment-method-response`, `balance`, `balance-entries`, `order-edit-preview`, `returning-parcel-list`, `product`, `product-list`, `product-response`, `stock-movement-list`, `stock-webhook`, `report-summary`, `report-deliveries`, `pickup-location`, `label-batch`, `report-schedule`, `availability`, `availability-response`, `directory-availability`,
+  `availability-webhook`). La course porte `ratings` depuis la 1.3, `label_url` depuis la 1.5, `cancellation` depuis la 1.9, `reschedule` depuis la 1.10, `return_cause` depuis la 1.11, `reassigned_to` et `reassigned_from` depuis la 1.15, `delivery.is_shipping` et `delivery.shipping` depuis la 1.17, `pending_change` depuis la 1.18. Seuls les champs réellement lus sont obligatoires ; les champs en plus sont permis.
 - `examples/` : des réponses et webhooks réels, chacun avec son schéma (`"$schema": "order-response"`). Les dates
   relatives s'écrivent `{{today}}`, `{{today+1}}`, `{{now}}`.
 
@@ -275,6 +276,39 @@ même `request_id` est ignorée.
 
 Exemples : `directory-quotes`, `connect-direct-request`, `connect-direct-connected`, `connect-direct-pending`,
 `connect-direct-confirmation`, `connect-decision-connected`, `connect-decision-declined`. L'annuaire porte `direct`.
+
+### Disponibilité en direct des livreurs (1.26)
+Pendant qu'il saisit une course, le marchand voit quelles entreprises ont des livreurs disponibles **maintenant** près
+de son point de ramassage, et lesquelles ont un livreur sur le **chemin retour** qui passe par la destination.
+L'objet `availability` ne donne que des compteurs et des noms de zones : jamais le nom, le téléphone ou la position
+d'un livreur.
+
+- `live` : l'entreprise partage sa disponibilité (module « Disponibilité en direct » des formules Pro de Jibiat). À
+  `false`, rien d'autre n'est donné : ne rien afficher, surtout pas « indisponible ».
+- `level` (`Contract::AVAILABILITY_LEVELS`, du meilleur au moins bon) : `available` (livreurs libres près du
+  ramassage), `return_trip` (un livreur finit sa tournée dans la zone du ramassage et rentre en passant par la
+  destination : livraison possible aujourd'hui), `soon` (une ou deux courses restantes), `busy`, `closed`. Un niveau
+  inconnu est ignoré. `message` : la phrase à montrer.
+- `couriers_free`, `couriers_soon`, `pickup_eta_minutes`, `cutoff_time`, `pickup_zone`.
+- `return_trips` : `ends_in` (zone où il finit), `heads_to` (ses communes retour dans l'ordre), `in_progress` (déjà
+  en phase retour, ou plus tard dans la journée), `covers_delivery` (la destination est sur son chemin ; `null` sans
+  destination). Vide quand le chemin retour est coupé chez l'entreprise.
+- `as_of` : moment du calcul. Une disponibilité vaut `Contract::AVAILABILITY_MAX_AGE_SECONDS` (60 s) au plus.
+
+Où la lire :
+- `POST /quotes` (clé du marchand) : `data.availability` pour le trajet du devis (`pickup_place`, `delivery_place`) ;
+- `GET /api/public/v1/availability?pickup_place=…&delivery_place=…` (clé, portée `orders:read`), schéma
+  `availability-response` ; sans `pickup_place`, son lieu de ramassage habituel ; sans `delivery_place`, pas de
+  `covers_delivery` ;
+- annuaire, sans clé : `availability` dans chaque devis de `directory-quotes`, et
+  `GET https://jibiat.com/api/public/directory/availability?pickup_place=…&delivery_place=…`, schéma
+  `directory-availability` : seules les entreprises qui partagent et ramassent à ce point de départ ;
+- webhook `availability.changed` (`data.pickup_place`, `data.availability`) : envoyé au marchand quand le niveau de
+  son lieu de ramassage habituel change (un livreur se libère, un livreur entre en phase retour, la journée ferme),
+  au plus une fois par minute.
+
+Exemples : `availability`, `availability-free`, `availability-not-shared`, `quote-with-availability`,
+`directory-availability`, `webhook-availability-changed`.
 
 ### Invitation par une entreprise et conditions du parrainage (1.25)
 
