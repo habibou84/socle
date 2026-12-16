@@ -1,0 +1,35 @@
+{
+  "$schema": "directory-availability",
+  "data": [
+    {
+      "slug": "rapide",
+      "availability": {
+        "live": true,
+        "level": "available",
+        "message": "2 livreurs libres à Cocody.",
+        "pickup_zone": "Cocody Angré",
+        "couriers_free": 2,
+        "couriers_soon": 0,
+        "pickup_eta_minutes": 35,
+        "cutoff_time": "15:00",
+        "return_trips": [],
+        "as_of": "{{now}}"
+      }
+    },
+    {
+      "slug": "maraba",
+      "availability": {
+        "live": true,
+        "level": "closed",
+        "message": "Journée fermée : ramassage demain matin.",
+        "pickup_zone": "Cocody › Angré",
+        "couriers_free": 0,
+        "couriers_soon": 0,
+        "pickup_eta_minutes": null,
+        "cutoff_time": "13:00",
+        "return_trips": [],
+        "as_of": "{{now}}"
+      }
+    }
+  ]
+}

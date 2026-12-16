@@ -1,0 +1,18 @@
+{
+  "$schema": "quote",
+  "data": {
+    "total": 1500,
+    "availability": {
+      "live": true,
+      "level": "available",
+      "message": "3 livreurs libres près de chez vous : ramassage dans 30 min environ.",
+      "pickup_zone": "Cocody Angré",
+      "couriers_free": 3,
+      "couriers_soon": 0,
+      "pickup_eta_minutes": 30,
+      "cutoff_time": "14:00",
+      "return_trips": [],
+      "as_of": "{{now}}"
+    }
+  }
+}

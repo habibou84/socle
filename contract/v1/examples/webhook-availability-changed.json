@@ -1,0 +1,21 @@
+{
+  "$schema": "availability-webhook",
+  "id": "evt_09",
+  "event": "availability.changed",
+  "created_at": "{{now}}",
+  "data": {
+    "pickup_place": "abidjan-cocody-angre",
+    "availability": {
+      "live": true,
+      "level": "busy",
+      "message": "Tous les livreurs sont occupés : ramassage dans 2 h environ.",
+      "pickup_zone": "Cocody Angré",
+      "couriers_free": 0,
+      "couriers_soon": 0,
+      "pickup_eta_minutes": 120,
+      "cutoff_time": "17:00",
+      "return_trips": [],
+      "as_of": "{{now}}"
+    }
+  }
+}

@@ -8,7 +8,29 @@
       "zone": "Cocody Angré",
       "earliest_date": "{{today}}",
       "message": null,
-      "pickup_covered": true
+      "pickup_covered": true,
+      "availability": {
+        "live": true,
+        "level": "return_trip",
+        "message": "Un livreur finit sa tournée à Cocody et rentre vers Yopougon : livraison possible aujourd'hui.",
+        "pickup_zone": "Cocody Angré",
+        "couriers_free": 0,
+        "couriers_soon": 1,
+        "pickup_eta_minutes": 45,
+        "cutoff_time": "17:00",
+        "return_trips": [
+          {
+            "ends_in": "Cocody",
+            "heads_to": [
+              "Adjamé",
+              "Yopougon"
+            ],
+            "in_progress": true,
+            "covers_delivery": true
+          }
+        ],
+        "as_of": "{{now}}"
+      }
     },
     {
       "slug": "awa-coursier",

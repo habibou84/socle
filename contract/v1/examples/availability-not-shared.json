@@ -1,0 +1,10 @@
+{
+  "$schema": "availability-response",
+  "data": {
+    "live": false,
+    "level": null,
+    "message": null,
+    "return_trips": [],
+    "as_of": null
+  }
+}

@@ -25,7 +25,7 @@ class ContractTest extends TestCase
 
     public function test_every_schema_is_valid_json(): void
     {
-        $this->assertCount(50, Contract::schemas());
+        $this->assertCount(54, Contract::schemas());
         foreach (Contract::schemas() as $name) {
             $this->assertIsArray(Contract::schema($name), $name);
         }
@@ -379,9 +379,66 @@ class ContractTest extends TestCase
         $this->assertNotSame([], Contract::validate('return-handover-response', $unknown));
     }
 
+    public function test_live_availability_counts_couriers_and_return_trips_without_naming_them(): void
+    {
+        $levels = Contract::schema('availability')['properties']['level']['enum'];
+        $this->assertSame(array_keys(Contract::AVAILABILITY_LEVELS), array_values(array_filter($levels)));
+
+        // Chemin retour : il finit près du ramassage et rentre en passant par la destination
+        $returning = Contract::example('availability')['data'];
+        $this->assertTrue($returning['live']);
+        $this->assertSame('return_trip', $returning['level']);
+        $this->assertTrue($returning['return_trips'][0]['in_progress']);
+        $this->assertTrue($returning['return_trips'][0]['covers_delivery']);
+        $this->assertContains('Yopougon', $returning['return_trips'][0]['heads_to']);
+
+        // Sans destination, on ne sait pas si elle est sur son chemin
+        $free = Contract::example('availability-free')['data'];
+        $this->assertSame(3, $free['couriers_free']);
+        $this->assertNull($free['return_trips'][0]['covers_delivery']);
+
+        // Aucune donnée personnelle de livreur
+        foreach (['availability', 'availability-free', 'directory-availability', 'webhook-availability-changed', 'quote-with-availability', 'directory-quotes'] as $name) {
+            $json = json_encode(Contract::example($name));
+            foreach (['"name"', '"phone"', '"lat"', '"lng"', '"courier"'] as $key) {
+                $this->assertStringNotContainsString($key, $json, "{$name} : {$key}");
+            }
+        }
+    }
+
+    public function test_a_company_without_live_availability_says_nothing(): void
+    {
+        $none = Contract::example('availability-not-shared')['data'];
+        $this->assertFalse($none['live']);
+        $this->assertNull($none['level']);
+        $this->assertNull($none['as_of']);
+        $this->assertSame([], $none['return_trips']);
+    }
+
+    public function test_availability_rides_on_quotes_the_directory_and_a_webhook(): void
+    {
+        $this->assertSame('available', Contract::example('quote-with-availability')['data']['availability']['level']);
+        $this->assertSame([], Contract::validate('quote', Contract::example('quote')), 'un devis sans disponibilité reste conforme');
+        $this->assertSame('return_trip', Contract::example('directory-quotes')['data'][0]['availability']['level']);
+        $this->assertArrayNotHasKey('availability', Contract::example('directory-quotes')['data'][1]);
+
+        $this->assertContains('availability.changed', Contract::WEBHOOK_EVENTS);
+        $this->assertNotContains('availability.changed', Contract::ORDER_EVENTS);
+        $this->assertSame(Contract::WEBHOOK_EVENTS, Contract::schema('me')['properties']['data']['properties']['webhook_events']['items']['enum']);
+        $hook = Contract::example('webhook-availability-changed');
+        $this->assertSame('availability.changed', $hook['event']);
+        $this->assertSame('busy', $hook['data']['availability']['level']);
+        $this->assertGreaterThan(0, Contract::AVAILABILITY_MAX_AGE_SECONDS);
+
+        // Un niveau inconnu est refusé côté Jibiat (le fournisseur) ; Jibiat Marchand doit l'ignorer
+        $bad = Contract::example('availability-free');
+        $bad['data']['level'] = 'teleport';
+        $this->assertNotSame([], Contract::validate('availability-response', $bad));
+    }
+
     public function test_every_write_route_has_a_strict_request_schema_and_an_example(): void
     {
-        $this->assertSame('1.25', Contract::VERSION);
+        $this->assertSame('1.26', Contract::VERSION);
         $names = array_values(array_unique(array_filter(Contract::REQUESTS)));
         sort($names);
         $this->assertSame(Contract::requests(), $names);

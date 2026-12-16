@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "availability-webhook.json",
+  "title": "Webhook availability.changed",
+  "type": "object",
+  "required": [
+    "id",
+    "event",
+    "created_at",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "event": {
+      "type": "string",
+      "enum": [
+        "availability.changed"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "pickup_place",
+        "availability"
+      ],
+      "properties": {
+        "pickup_place": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Code (liste commune) du lieu de ramassage habituel du marchand"
+        },
+        "availability": {
+          "$ref": "availability.json"
+        }
+      }
+    }
+  }
+}

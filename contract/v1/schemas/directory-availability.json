@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "directory-availability.json",
+  "title": "Entreprises de l'annuaire qui partagent leur disponibilité, pour un point de ramassage (GET https://jibiat.com/api/public/directory/availability?pickup_place=…&delivery_place=…, sans clé)",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slug",
+          "availability"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "availability": {
+            "$ref": "availability.json"
+          }
+        }
+      }
+    }
+  }
+}

@@ -15,6 +15,10 @@
       "properties": {
         "total": {
           "type": "integer"
+        },
+        "availability": {
+          "$ref": "availability.json",
+          "description": "Depuis 1.26, quand pickup_place est donné ou que le marchand a un lieu de ramassage"
         }
       }
     }
