@@ -25,7 +25,7 @@ class ContractTest extends TestCase
 
     public function test_every_schema_is_valid_json(): void
     {
-        $this->assertCount(54, Contract::schemas());
+        $this->assertCount(58, Contract::schemas());
         foreach (Contract::schemas() as $name) {
             $this->assertIsArray(Contract::schema($name), $name);
         }
@@ -201,6 +201,34 @@ class ContractTest extends TestCase
         $wrong = Contract::example('webhook-stock-low');
         unset($wrong['data']['product']['available']);
         $this->assertNotSame([], Contract::validate('stock-webhook', $wrong));
+    }
+
+    public function test_a_stock_arrival_is_announced_then_counted_by_the_company(): void
+    {
+        $announced = Contract::example('stock-arrival-announced')['data'];
+        $this->assertSame('announced', $announced['status']);
+        $this->assertSame(array_sum(array_column($announced['lines'], 'announced')), $announced['announced_total']);
+        $this->assertNull($announced['received_total']);
+        $this->assertArrayHasKey($announced['method'], Contract::STOCK_ARRIVAL_METHODS);
+
+        // Reçu : chaque ligne comptée, le total compté et l'écart dit pourquoi
+        $hook = Contract::example('webhook-stock-arrival-received');
+        $this->assertSame('stock.arrival_received', $hook['event']);
+        $this->assertContains('stock.arrival_received', Contract::WEBHOOK_EVENTS);
+        $this->assertSame(Contract::WEBHOOK_EVENTS, Contract::schema('me')['properties']['data']['properties']['webhook_events']['items']['enum']);
+        $received = $hook['data']['arrival'];
+        $this->assertSame(array_sum(array_column($received['lines'], 'received')), $received['received_total']);
+        $this->assertLessThan($received['announced_total'], $received['received_total']);
+        $this->assertNotNull($received['difference_note']);
+
+        foreach (Contract::example('stock-arrival-list')['data'] as $arrival) {
+            $this->assertArrayHasKey($arrival['status'], Contract::STOCK_ARRIVAL_STATUSES);
+        }
+        $bad = Contract::example('stock-arrival-announced');
+        $bad['data']['status'] = 'lost';
+        $this->assertNotSame([], Contract::validate('stock-arrival-response', $bad));
+        $this->assertNotSame([], Contract::validateRequest('POST', '/stock/arrivals', ['expected_date' => '2027-01-02', 'lines' => [['product_id' => 31, 'qty' => 2]]]));
+        $this->assertSame([], Contract::validateRequest('POST', '/stock/arrivals/12/cancel', []));
     }
 
     public function test_reports_give_the_period_and_the_quality_of_deliveries(): void
@@ -438,7 +466,7 @@ class ContractTest extends TestCase
 
     public function test_every_write_route_has_a_strict_request_schema_and_an_example(): void
     {
-        $this->assertSame('1.26', Contract::VERSION);
+        $this->assertSame('1.27', Contract::VERSION);
         $names = array_values(array_unique(array_filter(Contract::REQUESTS)));
         sort($names);
         $this->assertSame(Contract::requests(), $names);
@@ -463,7 +491,7 @@ class ContractTest extends TestCase
             }
             $strict(Contract::requestSchema($name), $name);
             [$method, $path] = explode(' ', $route);
-            $this->assertSame([], Contract::validateRequest($method, str_replace(['{tracking_code}', '{method}', '{product}'], ['LV-7K2M-QX9P', '3', '7'], $path), Contract::requestExample($name)), $route);
+            $this->assertSame([], Contract::validateRequest($method, str_replace(['{tracking_code}', '{method}', '{product}', '{arrival}'], ['LV-7K2M-QX9P', '3', '7', '12'], $path), Contract::requestExample($name)), $route);
         }
     }
 

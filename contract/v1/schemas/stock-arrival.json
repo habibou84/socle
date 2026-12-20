@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stock-arrival.json",
+  "title": "Arrivage : dépôt de stock annoncé par le marchand, puis compté par l'entreprise",
+  "type": "object",
+  "required": [
+    "id",
+    "reference",
+    "status",
+    "hub",
+    "expected_date",
+    "method",
+    "lines",
+    "announced_total",
+    "received_total",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "announced",
+        "received",
+        "cancelled"
+      ]
+    },
+    "is_late": {
+      "type": "boolean"
+    },
+    "hub": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "expected_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "drop_off"
+      ]
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "product",
+          "announced",
+          "received"
+        ],
+        "properties": {
+          "product": {
+            "type": "object",
+            "required": [
+              "id",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "sku": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          "announced": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "received": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "announced_total": {
+      "type": "integer"
+    },
+    "received_total": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "difference_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "received_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "cancelled_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

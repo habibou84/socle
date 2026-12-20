@@ -1,5 +1,25 @@
 # Journal des versions
 
+## 1.27.0
+- Arrivages : le marchand annonce un dépôt de stock à l'entrepôt de l'entreprise, l'entreprise le compte à la
+  réception.
+  - `POST /api/public/v1/stock/arrivals` (portée `stock:write`), corps `stock-arrival-create` : `hub_id` (facultatif,
+    sinon l'entrepôt habituel), `expected_date`, `method` (`drop_off` : la boutique dépose ; seule valeur pour
+    l'instant), `note`, `lines[]` (`product_id` d'un produit déclaré, `quantity`). Réponse `stock-arrival-response`.
+  - `PATCH /stock/arrivals/{id}` (corps `stock-arrival-update`) et `POST /stock/arrivals/{id}/cancel` (sans corps) :
+    seulement tant que l'arrivage n'est pas reçu (sinon `422`).
+  - `GET /stock/arrivals` (portée `stock:read`), schéma `stock-arrival-list`.
+  - Schéma `stock-arrival` : `reference`, `status` (`Contract::STOCK_ARRIVAL_STATUSES` : `announced`, `received`,
+    `cancelled`), `is_late` (jour annoncé passé, pas encore reçu), `hub`, `expected_date`, `method`, `note`,
+    `lines[]` (`product`, `announced`, `received` : compté par l'entreprise, `null` avant la réception),
+    `announced_total`, `received_total`, `difference_note` (écart expliqué par l'entreprise), `received_at`,
+    `cancelled_at`, `created_at`.
+  - Webhook `stock.arrival_received` (schéma `stock-arrival-webhook`, `data.arrival`) : l'entreprise a compté
+    l'arrivage ; ses quantités comptées font foi et sont entrées dans son stock. Ajouté à `Contract::WEBHOOK_EVENTS` et
+    à `me.webhook_events`.
+  Exemples `stock-arrival-announced`, `stock-arrival-list`, `webhook-stock-arrival-received`. Ajouts seulement : rien
+  ne change pour la version 1.26. Jibiat Marchand doit être prêt (ignorer l'événement) avant que Jibiat l'envoie.
+
 ## 1.26.0
 - Disponibilité en direct des livreurs d'une entreprise, pour un point de ramassage et une destination : objet
   `availability` (`live`, `level`, `message`, `pickup_zone`, `couriers_free`, `couriers_soon`, `pickup_eta_minutes`,

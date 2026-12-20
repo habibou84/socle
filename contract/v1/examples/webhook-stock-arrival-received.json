@@ -1,0 +1,56 @@
+{
+  "$schema": "stock-arrival-webhook",
+  "id": "evt_31",
+  "event": "stock.arrival_received",
+  "created_at": "{{now}}",
+  "data": {
+    "arrival": {
+      "id": 12,
+      "reference": "ARR-0012",
+      "status": "received",
+      "is_late": false,
+      "hub": {
+        "id": 3,
+        "name": "Entrepôt Cocody"
+      },
+      "expected_date": "{{today}}",
+      "method": "drop_off",
+      "note": "Je passe vers 10 h",
+      "lines": [
+        {
+          "product": {
+            "id": 31,
+            "sku": "ROBE-WAX-M",
+            "name": "Robe wax M"
+          },
+          "announced": 20,
+          "received": 20
+        },
+        {
+          "product": {
+            "id": 32,
+            "sku": "ROBE-WAX-L",
+            "name": "Robe wax L"
+          },
+          "announced": 10,
+          "received": 9
+        },
+        {
+          "product": {
+            "id": 40,
+            "sku": "BODY-COTON",
+            "name": "Body coton"
+          },
+          "announced": 6,
+          "received": 6
+        }
+      ],
+      "announced_total": 36,
+      "received_total": 35,
+      "difference_note": "1 robe L tachée, rendue à la boutique",
+      "received_at": "{{now}}",
+      "cancelled_at": null,
+      "created_at": "{{now}}"
+    }
+  }
+}

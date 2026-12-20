@@ -1,0 +1,51 @@
+{
+  "$schema": "stock-arrival-response",
+  "data": {
+    "id": 12,
+    "reference": "ARR-0012",
+    "status": "announced",
+    "is_late": false,
+    "hub": {
+      "id": 3,
+      "name": "Entrepôt Cocody"
+    },
+    "expected_date": "{{today+1}}",
+    "method": "drop_off",
+    "note": "Je passe vers 10 h",
+    "lines": [
+      {
+        "product": {
+          "id": 31,
+          "sku": "ROBE-WAX-M",
+          "name": "Robe wax M"
+        },
+        "announced": 20,
+        "received": null
+      },
+      {
+        "product": {
+          "id": 32,
+          "sku": "ROBE-WAX-L",
+          "name": "Robe wax L"
+        },
+        "announced": 10,
+        "received": null
+      },
+      {
+        "product": {
+          "id": 40,
+          "sku": "BODY-COTON",
+          "name": "Body coton"
+        },
+        "announced": 6,
+        "received": null
+      }
+    ],
+    "announced_total": 36,
+    "received_total": null,
+    "difference_note": null,
+    "received_at": null,
+    "cancelled_at": null,
+    "created_at": "{{now}}"
+  }
+}

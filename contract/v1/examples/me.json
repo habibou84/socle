@@ -34,7 +34,8 @@
       "payout.paid",
       "stock.low",
       "return_handover.updated",
-      "availability.changed"
+      "availability.changed",
+      "stock.arrival_received"
     ]
   }
 }

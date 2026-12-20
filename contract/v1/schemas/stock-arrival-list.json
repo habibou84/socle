@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stock-arrival-list.json",
+  "title": "Arrivages du marchand (GET /stock/arrivals)",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "$ref": "stock-arrival.json"
+      }
+    },
+    "meta": {
+      "type": "object"
+    }
+  }
+}
