@@ -1,0 +1,20 @@
+{
+  "hub_id": 3,
+  "expected_date": "{{today+1}}",
+  "method": "drop_off",
+  "note": "Je passe vers 10 h",
+  "lines": [
+    {
+      "product_id": 31,
+      "quantity": 20
+    },
+    {
+      "product_id": 32,
+      "quantity": 10
+    },
+    {
+      "product_id": 40,
+      "quantity": 6
+    }
+  ]
+}

@@ -277,6 +277,15 @@ même `request_id` est ignorée.
 Exemples : `directory-quotes`, `connect-direct-request`, `connect-direct-connected`, `connect-direct-pending`,
 `connect-direct-confirmation`, `connect-decision-connected`, `connect-decision-declined`. L'annuaire porte `direct`.
 
+### Arrivages de stock (1.27)
+Le marchand annonce son dépôt à l'entrepôt de l'entreprise (`POST /stock/arrivals`, portée `stock:write`) : jour,
+lignes (`product_id` d'un produit déjà déclaré par `POST /products`, quantité), note. Tant que l'arrivage n'est pas
+reçu, il le modifie (`PATCH`) ou l'annule (`POST …/cancel`). L'entreprise compte chaque ligne à la réception : ses
+quantités font foi et entrent dans son stock (mouvements `receipt`), l'écart est expliqué dans `difference_note`, et
+le webhook `stock.arrival_received` porte l'arrivage compté. `is_late` : jour annoncé passé, pas encore reçu.
+Lecture : `GET /stock/arrivals` (`stock-arrival-list`). Exemples `stock-arrival-announced`, `stock-arrival-list`,
+`webhook-stock-arrival-received`.
+
 ### Disponibilité en direct des livreurs (1.26)
 Pendant qu'il saisit une course, le marchand voit quelles entreprises ont des livreurs disponibles **maintenant** près
 de son point de ramassage, et lesquelles ont un livreur sur le **chemin retour** qui passe par la destination.

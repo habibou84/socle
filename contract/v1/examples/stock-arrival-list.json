@@ -1,0 +1,136 @@
+{
+  "$schema": "stock-arrival-list",
+  "data": [
+    {
+      "id": 12,
+      "reference": "ARR-0012",
+      "status": "announced",
+      "is_late": false,
+      "hub": {
+        "id": 3,
+        "name": "Entrepôt Cocody"
+      },
+      "expected_date": "{{today+1}}",
+      "method": "drop_off",
+      "note": "Je passe vers 10 h",
+      "lines": [
+        {
+          "product": {
+            "id": 31,
+            "sku": "ROBE-WAX-M",
+            "name": "Robe wax M"
+          },
+          "announced": 20,
+          "received": null
+        },
+        {
+          "product": {
+            "id": 32,
+            "sku": "ROBE-WAX-L",
+            "name": "Robe wax L"
+          },
+          "announced": 10,
+          "received": null
+        },
+        {
+          "product": {
+            "id": 40,
+            "sku": "BODY-COTON",
+            "name": "Body coton"
+          },
+          "announced": 6,
+          "received": null
+        }
+      ],
+      "announced_total": 36,
+      "received_total": null,
+      "difference_note": null,
+      "received_at": null,
+      "cancelled_at": null,
+      "created_at": "{{now}}"
+    },
+    {
+      "id": 11,
+      "reference": "ARR-0011",
+      "status": "received",
+      "is_late": false,
+      "hub": {
+        "id": 3,
+        "name": "Entrepôt Cocody"
+      },
+      "expected_date": "{{today}}",
+      "method": "drop_off",
+      "note": "Je passe vers 10 h",
+      "lines": [
+        {
+          "product": {
+            "id": 31,
+            "sku": "ROBE-WAX-M",
+            "name": "Robe wax M"
+          },
+          "announced": 20,
+          "received": 20
+        },
+        {
+          "product": {
+            "id": 32,
+            "sku": "ROBE-WAX-L",
+            "name": "Robe wax L"
+          },
+          "announced": 10,
+          "received": 9
+        },
+        {
+          "product": {
+            "id": 40,
+            "sku": "BODY-COTON",
+            "name": "Body coton"
+          },
+          "announced": 6,
+          "received": 6
+        }
+      ],
+      "announced_total": 36,
+      "received_total": 35,
+      "difference_note": "1 robe L tachée, rendue à la boutique",
+      "received_at": "{{now}}",
+      "cancelled_at": null,
+      "created_at": "{{now}}"
+    },
+    {
+      "id": 9,
+      "reference": "ARR-0009",
+      "status": "cancelled",
+      "is_late": false,
+      "hub": {
+        "id": 3,
+        "name": "Entrepôt Cocody"
+      },
+      "expected_date": "{{today-3}}",
+      "method": "drop_off",
+      "note": null,
+      "lines": [
+        {
+          "product": {
+            "id": 31,
+            "sku": "ROBE-WAX-M",
+            "name": "Robe wax M"
+          },
+          "announced": 5,
+          "received": null
+        }
+      ],
+      "announced_total": 5,
+      "received_total": null,
+      "difference_note": null,
+      "received_at": null,
+      "cancelled_at": "{{now}}",
+      "created_at": "{{now}}"
+    }
+  ],
+  "meta": {
+    "current_page": 1,
+    "last_page": 1,
+    "total": 3
+  }
+}

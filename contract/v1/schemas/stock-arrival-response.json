@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stock-arrival-response.json",
+  "title": "Réponse avec un arrivage (POST /stock/arrivals, PATCH /stock/arrivals/{id}, POST …/cancel)",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "$ref": "stock-arrival.json"
+    }
+  }
+}

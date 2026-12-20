@@ -14,7 +14,7 @@ use InvalidArgumentException;
  */
 final class Contract
 {
-    public const VERSION = '1.26';
+    public const VERSION = '1.27';
 
     /** Statuts d'une course (champ « status ») */
     public const ORDER_STATUSES = [
@@ -24,7 +24,7 @@ final class Contract
     ];
 
     /** Événements envoyés par webhook (en-tête X-Webhook-Event, champ « event ») */
-    public const WEBHOOK_EVENTS = ['order.created', 'order.status_changed', 'order.incident', 'order.updated', 'payout.paid', 'stock.low', 'return_handover.updated', 'availability.changed'];
+    public const WEBHOOK_EVENTS = ['order.created', 'order.status_changed', 'order.incident', 'order.updated', 'payout.paid', 'stock.low', 'return_handover.updated', 'availability.changed', 'stock.arrival_received'];
 
     /** Événements qui portent une course dans data.order */
     public const ORDER_EVENTS = ['order.created', 'order.status_changed', 'order.incident', 'order.updated'];
@@ -166,6 +166,22 @@ final class Contract
     ];
 
     /**
+     * États d'un arrivage (champ « status » de stock-arrival, depuis 1.27) : annoncé par le marchand, reçu et compté
+     * par l'entreprise (« received » par ligne, écart dans « difference_note »), ou annulé par le marchand avant la
+     * réception. Un état inconnu ne doit rien casser.
+     */
+    public const STOCK_ARRIVAL_STATUSES = [
+        'announced' => 'Annoncé',
+        'received' => 'Reçu',
+        'cancelled' => 'Annulé',
+    ];
+
+    /** Comment le stock arrive à l'entrepôt (champ « method », depuis 1.27) : déposé par le marchand */
+    public const STOCK_ARRIVAL_METHODS = [
+        'drop_off' => 'Déposé par la boutique',
+    ];
+
+    /**
      * Mouvements du solde (champ « type » de balance-entries, depuis 1.16) : montant positif = dû au marchand,
      * négatif = retenu ou déjà reversé. Un type inconnu ne doit rien casser : « type_label » le nomme.
      */
@@ -220,6 +236,9 @@ final class Contract
         'POST /payment-methods/{method}/preferred' => null,
         'POST /products' => 'product-create',
         'PATCH /products/{product}' => 'product-update',
+        'POST /stock/arrivals' => 'stock-arrival-create',
+        'PATCH /stock/arrivals/{arrival}' => 'stock-arrival-update',
+        'POST /stock/arrivals/{arrival}/cancel' => null,
         'POST /return-handovers/{reference}/confirm' => null,
         'POST /return-handovers/{reference}/dispute' => null,
         'PUT /merchant-app' => 'merchant-app',

@@ -1,0 +1,9 @@
+{
+  "expected_date": "{{today+2}}",
+  "lines": [
+    {
+      "product_id": 31,
+      "quantity": 24
+    }
+  ]
+}
